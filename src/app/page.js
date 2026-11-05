@@ -110,6 +110,7 @@ export default function Home() {
             <TrackedLink
               href="/application"
               cta_location="hero"
+              data-hero-cta
               className="bg-[#b3242b] text-white text-[15px] font-bold py-4 px-8 rounded-full hover:bg-[#8f1c22] transition-colors shadow-[0_8px_24px_rgba(179,36,43,0.35)]"
             >
               今すぐ無料査定を申し込む

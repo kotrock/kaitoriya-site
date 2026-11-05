@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import AgeGate from "@/components/AgeGate";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import StickyMobileCta from "@/components/StickyMobileCta";
 import { siteUrl, ogImage } from "@/data/site";
 
 const zenKakuGothicNew = Zen_Kaku_Gothic_New({
@@ -52,6 +53,7 @@ export default function RootLayout({ children }) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <StickyMobileCta />
         <Analytics />
         {gaId && (
           <>
