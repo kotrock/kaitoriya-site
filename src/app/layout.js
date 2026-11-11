@@ -41,6 +41,9 @@ export const metadata = {
     description,
     images: [ogImage.url],
   },
+  verification: {
+    google: "-uv-AAYl32E_BFjanZhpc7x5hZIt7KQZRqWtoUIjP4Q",
+  },
 };
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
