@@ -15,9 +15,9 @@ const zenKakuGothicNew = Zen_Kaku_Gothic_New({
   display: "swap",
 });
 
-const title = "アダルトDVD買取 最大50%〜｜査定無料・送料無料の高買屋";
+const title = "アダルトDVD買取の高買屋｜宅配で査定無料・送料無料";
 const description =
-  "アダルトDVD・ブルーレイを最大50%で高価買取。査定は何本でも無料、段ボールも無料提供。エスワン・ムーディーズ・マドンナなど人気レーベル強化買取中。仙台のアダルトDVD買取専門店「高買屋」。";
+  "アダルトDVD・ブルーレイの宅配買取なら高買屋。査定は何本でも無料、送料無料、段ボールは5箱まで無料でお送りします。古物商許可 宮城県公安委員会 第221240000756号。";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),

@@ -11,7 +11,7 @@ import {
 } from "@/data/site";
 import { getNewBonusConditionsEndDateLong } from "@/lib/campaign";
 
-const title = "特定商取引法 | アダルトDVD高価買取の高買屋";
+const title = "特定商取引法 | アダルトDVD買取の高買屋";
 const description =
   "高買屋の特定商取引法に基づく表記です。社名・所在地・連絡先・送料・お支払い方法・キャンセルについてご案内します。";
 

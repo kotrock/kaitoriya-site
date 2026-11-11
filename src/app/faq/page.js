@@ -3,7 +3,7 @@ import TrackedLink from "@/components/TrackedLink";
 import { faqs, campaign, firstTimeBonusTiers, ogImage } from "@/data/site";
 import { isCampaignActive } from "@/lib/campaign";
 
-const title = "よくある質問 | アダルトDVD高価買取の高買屋";
+const title = "よくある質問 | アダルトDVD買取の高買屋";
 const description =
   "お客様からよせられる、よくあるご質問をまとめました。お問い合わせの前に、こちらをご確認ください。";
 

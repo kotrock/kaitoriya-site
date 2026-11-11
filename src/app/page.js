@@ -101,7 +101,7 @@ export default function Home() {
           <h1 className="font-heading text-2xl sm:text-3xl md:text-[40px] leading-snug font-extrabold break-keep text-white">
             アダルトDVD・ブルーレイの
             <br />
-            高価買取なら高買屋
+            宅配買取なら高買屋
           </h1>
           <p className="text-[15px] leading-loose text-[#cfc6bc] max-w-[560px]">
             エスワン・ムーディーズ・マドンナ・FALENOなどの人気レーベルを強化買取中。査定は何本でも無料、個人情報は厳重に管理いたします。

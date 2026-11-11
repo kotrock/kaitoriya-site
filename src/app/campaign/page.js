@@ -25,7 +25,7 @@ export const revalidate = 60;
 // しまうため、generateMetadata()でページ本体と同じロジックを使って都度評価する。
 export async function generateMetadata() {
   const bonus = isCampaignActive() ? campaign.campaignBonus : campaign.normalBonus;
-  const title = `初めてのご利用で査定額+${bonus}キャンペーン | アダルトDVD高価買取の高買屋`;
+  const title = `初めてのご利用で査定額+${bonus}キャンペーン | アダルトDVD買取の高買屋`;
   const description = `初めてご利用の方限定で査定額に${bonus}を上乗せするキャンペーンのご案内です。対象条件・注意事項をご確認ください。`;
 
   return {
