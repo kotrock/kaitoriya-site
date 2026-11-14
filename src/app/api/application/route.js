@@ -101,6 +101,17 @@ export async function POST(request) {
   const boxOption = sanitizeForEmail(formData.get("box_option"));
   const paymentMethod = sanitizeForEmail(formData.get("payment_method"));
   const productDetails = sanitizeForEmail(formData.get("product_details"));
+  // お知らせメール（特定電子メール法の事前同意）。チェック済みのときだけ true とする。
+  // 未チェックのcheckboxはFormDataに含まれないため、値が存在しない場合もfalse扱い。
+  const newsletterOptInRaw = formData.get("newsletter_opt_in");
+  const newsletterOptIn = newsletterOptInRaw === "true" || newsletterOptInRaw === "on";
+  // 店舗宛・お客様宛メールの両方に入れる1行。Gmail側のApps Scriptが文字列で読み取るため、
+  // 文言・コロンの位置を変更しない。未同意の場合は「お知らせメール:」のみ（後ろ空欄）。
+  const newsletterLine = `お知らせメール:${
+    newsletterOptIn
+      ? "高買屋(運営:有限会社萬屋カンパニー)から、クーポン、買取金額アップキャンペーンなどのお知らせメールを受け取る"
+      : ""
+  }`;
 
   // 仮査定申請の最低本数（アダルトDVD・ブルーレイ・イメージDVD/BD合計5本以上、
   // またはそれらが0冊でコミックのみ10冊以上）。クライアント側のチェックを
@@ -260,6 +271,7 @@ export async function POST(request) {
       `添付画像：${productImages.length}枚（${productImages.map((f) => f.name).join("、")}）`
     );
   }
+  lines.push(newsletterLine);
 
   // 店舗宛メールにのみ追記する合計点数・数量ボーナス早見表。
   // 申込みフォームでは本数がカテゴリ別（DVD/ブルーレイ/コミック等）にしか分からず、

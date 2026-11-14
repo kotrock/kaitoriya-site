@@ -83,6 +83,17 @@ export async function POST(request) {
   const prefecture = sanitizeForEmail(formData.get("prefecture"));
   const city = sanitizeForEmail(formData.get("city"));
   const addressLine = sanitizeForEmail(formData.get("address_line"));
+  // お知らせメール（特定電子メール法の事前同意）。チェック済みのときだけ true とする。
+  // 未チェックのcheckboxはFormDataに含まれないため、値が存在しない場合もfalse扱い。
+  const newsletterOptInRaw = formData.get("newsletter_opt_in");
+  const newsletterOptIn = newsletterOptInRaw === "true" || newsletterOptInRaw === "on";
+  // 店舗宛・お客様宛メールの両方に入れる1行。Gmail側のApps Scriptが文字列で読み取るため、
+  // 文言・コロンの位置を変更しない。未同意の場合は「お知らせメール:」のみ（後ろ空欄）。
+  const newsletterLine = `お知らせメール:${
+    newsletterOptIn
+      ? "高買屋(運営:有限会社萬屋カンパニー)から、クーポン、買取金額アップキャンペーンなどのお知らせメールを受け取る"
+      : ""
+  }`;
 
   // クライアント側のrequired属性をすり抜けた場合の保険。
   if (!name || !email || !phone) {
@@ -144,6 +155,7 @@ export async function POST(request) {
     lines.push(`市区町村：${city}`);
     lines.push(`番地・建物名：${addressLine}`);
   }
+  lines.push(newsletterLine);
 
   const storeOnlyNotes = [
     "",

@@ -37,6 +37,7 @@ export default function RecycleForm() {
   const [errorMessage, setErrorMessage] = useState("");
   const [step, setStep] = useState(0);
   const [summary, setSummary] = useState({});
+  const [newsletterOptIn, setNewsletterOptIn] = useState(false);
   const [formLoadedAt, setFormLoadedAt] = useState(null);
   const [turnstileReady, setTurnstileReady] = useState(!TURNSTILE_ENABLED);
   const cardRef = useRef(null);
@@ -319,11 +320,28 @@ export default function RecycleForm() {
               <SummaryRow label="都道府県" value={summary.prefecture} />
               <SummaryRow label="市区町村" value={summary.city} />
               <SummaryRow label="番地・建物名" value={summary.address_line} />
+              <SummaryRow
+                label="お知らせメール"
+                value={newsletterOptIn ? "受け取る" : "受け取らない"}
+              />
             </div>
             <label className="flex items-start gap-2 text-xs text-[#5c554d]">
               <input type="checkbox" required className="mt-0.5" />
               内容にお間違えなければ、こちらにチェックを入れてください。
             </label>
+            <label className="flex items-start gap-2 text-xs text-[#5c554d]">
+              <input
+                type="checkbox"
+                name="newsletter_opt_in"
+                checked={newsletterOptIn}
+                onChange={(e) => setNewsletterOptIn(e.target.checked)}
+                className="mt-0.5"
+              />
+              高買屋(運営:有限会社萬屋カンパニー)から、クーポン、買取金額アップキャンペーンなどのお知らせメールを受け取る
+            </label>
+            <p className="text-[11px] text-[#9a9388] pl-6">
+              ※配信はいつでも停止できます。
+            </p>
           </div>
 
           {/*
