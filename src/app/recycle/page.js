@@ -1,5 +1,6 @@
 import PageHero from "@/components/PageHero";
 import RecycleForm from "@/components/RecycleForm";
+import TrackedLink from "@/components/TrackedLink";
 import { company } from "@/data/site";
 
 export const metadata = {
@@ -52,6 +53,22 @@ export default function RecyclePage() {
           <p className="text-xs text-[#726b5e] leading-relaxed">
             最寄りの配送業者より着払いで発送してください（ヤマト運輸／郵便局／佐川急便）。最寄りのコンビニへ持ち込みでも可能です。ヤマト運輸などで送られる場合は、段ボールの個口数を段ボールに記載して頂くようお願い致します。記載がない場合、通常より確認にお時間がかかる場合がございます。
           </p>
+        </div>
+        <div className="max-w-[700px] mx-auto mt-6 flex flex-col sm:flex-row gap-3 justify-center text-center">
+          <TrackedLink
+            href="/"
+            cta_location="recycle_bottom_sell"
+            className="text-sm font-bold text-[#b3242b] hover:underline"
+          >
+            売れるDVDがあれば買取もご検討ください
+          </TrackedLink>
+          <TrackedLink
+            href="/faq"
+            cta_location="recycle_bottom_faq"
+            className="text-sm font-bold text-[#b3242b] hover:underline"
+          >
+            よくある質問
+          </TrackedLink>
         </div>
       </section>
     </>

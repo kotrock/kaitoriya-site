@@ -1,11 +1,11 @@
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
+import TrackedLink from "@/components/TrackedLink";
 import { company, storeVisit } from "@/data/site";
 
 export const metadata = {
   title: "会社概要 | アダルトDVD買取の高買屋",
-  description:
-    "アダルトDVD高価買取の高買屋の会社概要です。社名・所在地・代表者・古物商許可番号などの企業情報をご案内します。",
+  description: `${company.name}（${company.legalName}）の会社概要です。所在地・代表者・${company.antiqueLicense}などの企業情報をご案内します。`,
   alternates: {
     canonical: "/about",
   },
@@ -55,6 +55,22 @@ export default function AboutPage() {
         <p className="max-w-[700px] mx-auto text-xs text-[#726b5e] mt-6 text-center">
           古物営業法に基づく表記　{company.antiqueLicense}
         </p>
+        <div className="max-w-[700px] mx-auto mt-6 flex flex-col sm:flex-row gap-3 justify-center text-center">
+          <TrackedLink
+            href="/"
+            cta_location="about_bottom_top"
+            className="text-sm font-bold text-[#b3242b] hover:underline"
+          >
+            アダルトDVD買取のご案内
+          </TrackedLink>
+          <TrackedLink
+            href="/application"
+            cta_location="about_bottom_application"
+            className="text-sm font-bold text-[#b3242b] hover:underline"
+          >
+            買取のお申込み
+          </TrackedLink>
+        </div>
       </section>
     </>
   );
