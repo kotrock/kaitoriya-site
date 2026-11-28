@@ -4,9 +4,9 @@ import TrackedLink from "@/components/TrackedLink";
 import { company } from "@/data/site";
 
 export const metadata = {
-  title: "個人情報不要！アダルトDVD無料回収します! | アダルトDVD買取の高買屋",
+  title: "身分証不要！アダルトDVD無料回収します! | アダルトDVD買取の高買屋",
   description:
-    "お部屋をすっきり！いらないアダルトDVDを段ボールに入れて手軽に処分。何点でも送料無料、個人情報不要、段ボール無料提供。",
+    "お部屋をすっきり！いらないアダルトDVDを段ボールに入れて手軽に処分。何点でも送料無料、本人確認書類は不要、段ボール無料提供。",
   alternates: {
     canonical: "/recycle",
   },
@@ -16,14 +16,14 @@ export default function RecyclePage() {
   return (
     <>
       <PageHero
-        eyebrow="個人情報不要！"
+        eyebrow="身分証不要！"
         title="アダルトDVD無料回収します!"
         lead="お部屋をすっきり！いらないアダルトDVDを段ボールに入れて手軽に処分♪"
       />
 
       <section className="w-full px-6 md:px-8 py-12">
         <div className="max-w-[800px] mx-auto flex flex-wrap gap-3 justify-center">
-          {["何点でも送料無料", "個人情報不要", "段ボール無料提供"].map(
+          {["何点でも送料無料", "身分証不要", "段ボール無料提供"].map(
             (item) => (
               <span
                 key={item}

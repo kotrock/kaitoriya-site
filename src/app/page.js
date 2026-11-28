@@ -567,7 +567,7 @@ export default function Home() {
         <div className="max-w-[900px] mx-auto flex items-center justify-between gap-8 flex-wrap sm:flex-nowrap">
           <div className="flex flex-col gap-2 flex-1 min-w-[220px]">
             <div className="text-xs font-bold text-[#b3242b]">
-              個人情報不要
+              身分証不要
             </div>
             <div className="text-lg sm:text-xl font-extrabold text-[#26221e] break-keep">
               売るほどでもないDVDは

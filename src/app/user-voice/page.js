@@ -53,14 +53,14 @@ export default function UserVoicePage() {
           <div className="bg-[#26221e] rounded-2xl px-8 py-10 flex items-center justify-between gap-6 flex-wrap">
             <div className="flex flex-col gap-2 text-white">
               <div className="text-xs font-bold text-[#e8a97a]">
-                個人情報不要！
+                身分証不要！
               </div>
               <div className="text-lg font-extrabold">
                 アダルトDVD無料回収します！
               </div>
               <ul className="text-[13px] text-[#cfc6bc] list-disc list-inside">
                 <li>何点でも送料無料</li>
-                <li>個人情報不要</li>
+                <li>身分証不要</li>
                 <li>段ボール無料提供</li>
               </ul>
             </div>
