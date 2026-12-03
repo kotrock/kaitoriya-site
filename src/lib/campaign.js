@@ -31,12 +31,16 @@ export function isNewBonusConditionsActive(now = new Date()) {
   return now >= start && now <= end;
 }
 
-// 段ボール自前用意特典の対象本数（新条件適用期間中は5本以上、期間外は10本以上）。
-export function getBoxBonusMinCount(now = new Date()) {
-  return isNewBonusConditionsActive(now) ? boxBonus.newMinCount : boxBonus.oldMinCount;
+// 段ボール自前用意特典の対象本数。期限を設けず5本以上のまま継続することが決定したため、
+// 日付判定（isNewBonusConditionsActive）は使わずboxBonus.newMinCountを固定で返す。
+// boxBonus.oldMinCountは現在どこからも参照されていない。
+export function getBoxBonusMinCount() {
+  return boxBonus.newMinCount;
 }
 
-// 新条件の終了日を「2026年12月31日」のような表記で返す。
+// 新条件の終了日を「2026年12月31日」のような表記で返す。段ボール特典・初回特典とも
+// 終了日を設けないことになったため、現在このテキストを表示しているページはない
+// （関数自体は残置。呼び出し箇所がないかは利用前に確認すること）。
 export function getNewBonusConditionsEndDateLong() {
   const [y, m, d] = newBonusConditions.endDate.split("-");
   return `${y}年${Number(m)}月${Number(d)}日`;

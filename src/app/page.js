@@ -17,6 +17,7 @@ import {
   boxBonus,
   minimumGuarantee,
   bonusStackingNote,
+  bonusStackingNoteShort,
   storeVisit,
 } from "@/data/site";
 import {
@@ -263,7 +264,7 @@ export default function Home() {
               </p>
               <p className="text-[11px] text-[#9a9386] leading-relaxed break-keep">
                 ※①はお一人様1回　※本査定で買取できない商品は本数に含みません
-                　※①は数量ボーナスとは併用不可（高いほうを適用）
+                　※{bonusStackingNoteShort}
               </p>
               <p className="text-[11px] text-[#9a9386] leading-relaxed break-keep">
                 ※終了日は未定。予告なく変更・終了する場合があります

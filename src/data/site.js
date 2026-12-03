@@ -60,17 +60,17 @@ export const firstTimeBonusTiers = {
   tier2: { minCount: 10 },
 };
 
-// 2026-10-24〜2026-12-31の期間限定で、初回ご利用特典の対象を5本から拡大し（tier1追加）、
-// 段ボール自前用意特典の対象本数も10本以上→5本以上に引き下げる。終了日はここ1か所を
-// 変更すれば、参照しているすべてのページ・メール文言に反映される。
-// 判定はsrc/lib/campaign.jsのisNewBonusConditionsActive()で行う。
+// 当初2026-10-24〜2026-12-31の期間限定で、初回ご利用特典の対象を5本から拡大し（tier1追加）、
+// 段ボール自前用意特典の対象本数も10本以上→5本以上に引き下げる想定だったが、いずれも
+// 期限を設けず継続することが決定した。src/lib/campaign.jsのgetBoxBonusMinCount()は
+// この値を参照しなくなっている（isNewBonusConditionsActive()は他に呼び出し箇所がない）。
 export const newBonusConditions = {
   startDate: "2026-10-24",
   endDate: "2026-12-31",
 };
 
-// 段ボール自前用意特典。newBonusConditions適用期間中はnewMinCount（5本以上）、
-// 期間外はoldMinCount（10本以上）が対象本数となる。
+// 段ボール自前用意特典。期限を設けず、newMinCount（5本以上）で継続する
+//（src/lib/campaign.jsのgetBoxBonusMinCount()参照）。oldMinCountは現在未使用。
 export const boxBonus = {
   amount: "300円",
   newMinCount: 5,
@@ -80,7 +80,7 @@ export const boxBonus = {
 // 初めてのご利用で買取対象商品がminCount本以上の場合の、特典を含めた買取金額の最低保証。
 // 査定額＋適用される特典（初めてのご利用特典または数量ボーナスのうち金額の高いほう。
 // 両者は併用不可）の合計がamountに満たない場合のみamountまで引き上げる（特典に加えて
-// さらに上乗せするものではない）。newBonusConditionsと同じ適用期間（〜2026-12-31）。
+// さらに上乗せするものではない）。期限を設けず継続する（終了日は未定）。
 export const minimumGuarantee = {
   amount: "1,000円",
   minCount: 5,
@@ -90,6 +90,11 @@ export const minimumGuarantee = {
 // 適用される旨の注意書き。FAQ・/campaign・特商法・利用規約・トップで共通利用する。
 export const bonusStackingNote =
   "初めてのご利用特典と数量ボーナスは併用できません。初めてのご利用の方は、どちらか金額の高いほうが適用されます。";
+
+// bonusStackingNoteと同じ内容の短縮版。トップの特典エリアなど表示スペースが
+// 限られる箇所向け。内容を変える場合はbonusStackingNoteとあわせて確認すること。
+export const bonusStackingNoteShort =
+  "①は数量ボーナスとは併用不可（高いほうを適用）";
 
 export const nav = [
   { href: "/#price", label: "買取価格表" },
@@ -306,7 +311,7 @@ export const faqs = [
   },
   {
     q: "DVDを送る段ボールがありません。",
-    a: `お申し込みの際に段ボールの有無をご記入ください。高買屋では「5箱まで無料」で発送用の段ボールをお送りいたします。お客様が段ボールをご用意して頂くと査定額にプラス${boxBonus.amount}上乗せいたします（ディスクのみ・レンタル品等を除く${boxBonus.newMinCount}点以上の場合、どんな段ボールでもOK。セット商品は点数に関わらず1点としてカウントします。2026年12月31日までの期間限定で、通常は${boxBonus.oldMinCount}点以上が対象です）。`,
+    a: `お申し込みの際に段ボールの有無をご記入ください。高買屋では「5箱まで無料」で発送用の段ボールをお送りいたします。お客様が段ボールをご用意して頂くと査定額にプラス${boxBonus.amount}上乗せいたします（ディスクのみ・レンタル品等を除く${boxBonus.newMinCount}点以上の場合、どんな段ボールでもOK。セット商品は点数に関わらず1点としてカウントします。2回目以降の方も対象です。終了日は未定で、予告なく変更・終了する場合があります）。`,
   },
   {
     q: "どんな商品が高く売れますか。",
@@ -326,11 +331,11 @@ export const faqs = [
   },
   {
     q: "少ない本数でも特典はありますか？",
-    a: `はい。2026年12月31日までの期間限定で、初めてご利用の方は${firstTimeBonusTiers.tier1.minCount}本から特典の対象になりました。${firstTimeBonusTiers.tier1.minCount}〜${firstTimeBonusTiers.tier1.maxCount}本で+${firstTimeBonusTiers.tier1.bonus}、${firstTimeBonusTiers.tier2.minCount}本以上で+${campaign.normalBonus}（キャンペーン期間中は+${campaign.campaignBonus}）です。ディスクのみ・レンタル落ち品は対象外、セット商品は点数に関わらず1点としてカウントします。`,
+    a: `はい。初めてご利用の方は${firstTimeBonusTiers.tier1.minCount}本から特典の対象です。${firstTimeBonusTiers.tier1.minCount}〜${firstTimeBonusTiers.tier1.maxCount}本で+${firstTimeBonusTiers.tier1.bonus}、${firstTimeBonusTiers.tier2.minCount}本以上で+${campaign.normalBonus}（キャンペーン期間中は+${campaign.campaignBonus}）です。ディスクのみ・レンタル落ち品は対象外、セット商品は点数に関わらず1点としてカウントします。お一人様1回限り、本査定で買取できない商品は本数に含みません。終了日は未定で、予告なく変更・終了する場合があります。`,
   },
   {
     q: "査定額が低くても最低金額は保証されますか？",
-    a: `はい。2026年12月31日までの期間限定で、初めてご利用の方が買取対象商品${minimumGuarantee.minCount}本以上をご発送いただいた場合、特典を含めた買取金額が最低${minimumGuarantee.amount}になるよう保証いたします（査定額と、適用される特典（初めてのご利用特典または数量ボーナスのうち金額の高いほう）の合計が${minimumGuarantee.amount}に満たない場合のみ${minimumGuarantee.amount}まで引き上げる保証で、特典に加えてさらに上乗せするものではありません）。お一人様1回限り、査定できない商品（コピー品・状態不良など）は本数に含みません。買取対象商品が${minimumGuarantee.minCount}本未満になった場合は対象外です。`,
+    a: `はい。初めてご利用の方が買取対象商品${minimumGuarantee.minCount}本以上をご発送いただいた場合、特典を含めた買取金額が最低${minimumGuarantee.amount}になるよう保証いたします（査定額と、適用される特典（初めてのご利用特典または数量ボーナスのうち金額の高いほう）の合計が${minimumGuarantee.amount}に満たない場合のみ${minimumGuarantee.amount}まで引き上げる保証で、特典に加えてさらに上乗せするものではありません）。お一人様1回限り、査定できない商品（コピー品・状態不良など）は本数に含みません。買取対象商品が${minimumGuarantee.minCount}本未満になった場合は対象外です。終了日は未定で、予告なく変更・終了する場合があります。`,
   },
   {
     q: "数量ボーナスと初めてのご利用特典は併用できますか？",
