@@ -33,7 +33,7 @@ import {
   isCampaignActive,
   getCampaignEndDateShort,
   getCurrentBonus,
-  getNewBonusConditionsEndDateLong,
+  getBoxBonusMinCount,
 } from "@/lib/campaign";
 
 // キャンペーン有無はリクエスト時点の日付で判定する必要があるため、このページは
@@ -42,6 +42,10 @@ export const revalidate = 60;
 
 export default function Home() {
   const campaignActive = isCampaignActive();
+  // 計算例の帯用。site.jsの金額文字列（"1,000円"等）を数値化して合算する。
+  const exampleBonusTotal =
+    Number(getCurrentBonus().replace(/[^0-9]/g, "")) +
+    Number(boxBonus.amount.replace(/[^0-9]/g, ""));
   const [, addressRegion, addressLocality] =
     company.address.match(/^(.{2,3}[都道府県])(.+)$/) || [];
 
@@ -184,27 +188,94 @@ export default function Home() {
 
       {/* FIRST TIME CAMPAIGN */}
       <section className="w-full px-6 md:px-8 py-10">
-        <div className="max-w-[1000px] mx-auto mb-3">
-          <div className="bg-[#f7f3ee] border border-[#ece6dc] rounded-2xl px-5 py-4 flex flex-col gap-1.5 text-center md:text-left">
-            <p className="text-sm sm:text-base font-bold text-[#b3242b] break-keep">
-              {firstTimeBonusTiers.tier1.minCount}本からでも特典の対象になりました
+        <div className="max-w-[1000px] mx-auto mb-3 flex flex-col gap-3">
+          <div className="bg-[#b3242b] rounded-2xl px-5 py-3 flex items-center justify-center gap-2">
+            <span
+              aria-hidden="true"
+              className="shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#ffe08a] text-[#b3242b] text-base sm:text-lg font-extrabold flex items-center justify-center leading-none"
+            >
+              ＋
+            </span>
+            <p className="text-white text-lg sm:text-xl font-extrabold whitespace-nowrap">
+              査定額に<span className="text-[#ffe08a]">プラス</span>
             </p>
-            <p className="text-xs sm:text-sm text-[#5c554d] leading-relaxed break-keep">
-              {firstTimeBonusTiers.tier1.minCount}〜{firstTimeBonusTiers.tier1.maxCount}本 +{firstTimeBonusTiers.tier1.bonus}
-              {" / "}
-              {firstTimeBonusTiers.tier2.minCount}本以上 +{getCurrentBonus()}
-              {campaignActive && "（期間限定）"}
-              {" / "}
-              段ボール持参 +{boxBonus.amount}
+          </div>
+
+          <div className="bg-[#f7f3ee] border border-[#ece6dc] rounded-2xl px-5 py-5 flex flex-col gap-4">
+            <p className="text-xs sm:text-sm font-bold text-[#26221e] text-center md:text-left break-keep">
+              ①と②は一緒にもらえます。足した金額が査定額に上乗せされます。
             </p>
-            <p className="text-[11px] text-[#9a9386]">
-              〜{getNewBonusConditionsEndDateLong()}まで
-            </p>
-            <p className="text-[11px] text-[#9a9386] leading-relaxed break-keep">
-              {minimumGuarantee.minCount}本以上なら特典込みの買取金額を最低{minimumGuarantee.amount}保証（条件あり）
-              <br className="sm:hidden" />
-              ※お一人様1回
-            </p>
+
+            <div className="flex flex-col md:flex-row gap-3">
+              <div className="flex-1 bg-white rounded-xl border border-[#ece6dc] px-4 py-3.5 flex flex-col gap-1">
+                <p className="text-xs font-bold text-[#b3242b]">
+                  ① 初めての方：本数でプラス
+                </p>
+                <p className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-sm text-[#26221e] break-keep">
+                  <span>
+                    {firstTimeBonusTiers.tier1.minCount}〜
+                    {firstTimeBonusTiers.tier1.maxCount}本
+                  </span>
+                  <span className="font-extrabold text-xl text-[#b3242b]">
+                    +{firstTimeBonusTiers.tier1.bonus}
+                  </span>
+                  <span className="text-[#9a9386]">／</span>
+                  <span>{firstTimeBonusTiers.tier2.minCount}本以上</span>
+                  <span className="font-extrabold text-xl text-[#b3242b]">
+                    +{getCurrentBonus()}
+                  </span>
+                  {campaignActive && (
+                    <span className="text-xs font-bold text-[#b3242b]">
+                      （期間限定）
+                    </span>
+                  )}
+                </p>
+              </div>
+
+              <div className="flex-1 bg-white rounded-xl border border-[#ece6dc] px-4 py-3.5 flex flex-col gap-1">
+                <p className="text-xs font-bold text-[#b3242b]">
+                  ② どなたでも：段ボールを自分で用意
+                </p>
+                <p className="flex items-baseline gap-1.5 text-sm text-[#26221e]">
+                  <span className="font-extrabold text-xl text-[#b3242b]">
+                    +{boxBonus.amount}
+                  </span>
+                </p>
+                <p className="text-xs text-[#5c554d] break-keep">
+                  {getBoxBonusMinCount()}点以上で、2回目以降の方も対象
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-[#b3242b]/8 border border-[#b3242b]/15 rounded-xl px-4 py-2.5 text-center">
+              <p className="text-xs sm:text-sm font-bold text-[#26221e] break-keep">
+                例）初めてで12本・段ボールを自分で用意 →{" "}
+                <span className="text-[#b3242b]">
+                  +{exampleBonusTotal.toLocaleString("ja-JP")}円
+                </span>
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <p className="text-[11px] text-[#9a9386] leading-relaxed break-keep">
+                さらに初めての方は、{minimumGuarantee.minCount}
+                本以上なら特典込みで最低{minimumGuarantee.amount}を保証（条件あり）
+              </p>
+              <p className="text-[11px] text-[#9a9386] leading-relaxed break-keep">
+                ※①はお一人様1回　※本査定で買取できない商品は本数に含みません
+                　※①は数量ボーナスとは併用不可（高いほうを適用）
+              </p>
+              <p className="text-[11px] text-[#9a9386] leading-relaxed break-keep">
+                ※終了日は未定。予告なく変更・終了する場合があります
+                {"　"}
+                <Link
+                  href="/campaign"
+                  className="underline hover:text-[#726b5e]"
+                >
+                  適用条件を見る →
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
         <div className="max-w-[1000px] mx-auto bg-gradient-to-b from-[#b3242b] to-[#8f1c22] rounded-2xl p-6 flex flex-wrap items-center justify-center md:justify-between gap-4">
