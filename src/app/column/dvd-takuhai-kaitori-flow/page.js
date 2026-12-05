@@ -41,6 +41,17 @@ export const metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [
+      {
+        url: "/dvd_flow_eyecatch.png",
+        alt: "はじめてのDVD・ブルーレイ宅配買取 申込みから入金までの流れ",
+      },
+    ],
+  },
 };
 
 // キャンペーン有無はリクエスト時点の日付で判定する必要があるため、このページは

@@ -148,7 +148,8 @@ export default function Home() {
             <div className="text-left">
               <div className="text-[13px] text-[#5c554d]">定価の</div>
               <div className="font-heading text-4xl sm:text-5xl md:text-[64px] font-extrabold text-[#b3242b] leading-none break-keep whitespace-nowrap">
-                最大50<span className="text-lg sm:text-xl md:text-3xl">%</span>買取
+                {priceTiers[0].rateMin}〜{priceTiers[0].rateMax}
+                <span className="text-lg sm:text-xl md:text-3xl">%</span>買取
               </div>
             </div>
           </div>

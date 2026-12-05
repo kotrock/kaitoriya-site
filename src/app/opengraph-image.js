@@ -2,13 +2,13 @@ import { ImageResponse } from "next/og";
 import { join } from "node:path";
 import sharp from "sharp";
 
-export const alt = "高買屋 | アダルトDVD・ブルーレイ高価買取";
+export const alt = "高買屋 | アダルトDVD・ブルーレイ宅配買取";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const TITLE = "高買屋";
-const TAGLINE = "アダルトDVD・ブルーレイ高価買取";
-const BADGE = "定価の最大50%買取";
+const TAGLINE = "アダルトDVD・ブルーレイ宅配買取";
+const BADGE = "送料・査定・振込手数料0円";
 
 async function loadGoogleFont(weight, text) {
   const url = `https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@${weight}&text=${encodeURIComponent(

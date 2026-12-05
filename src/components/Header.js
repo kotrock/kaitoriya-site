@@ -30,7 +30,7 @@ export default function Header() {
               高買屋
             </div>
             <div className="hidden sm:block text-[10px] text-[#726b5e] tracking-wide">
-              アダルトDVD高価買取専門店
+              アダルトDVD買取専門店
             </div>
           </div>
         </Link>

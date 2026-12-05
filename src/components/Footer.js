@@ -38,7 +38,7 @@ export default function Footer() {
         <div className="text-[11px] text-[#8f887d] leading-relaxed">
           古物営業法に基づく表記　{company.antiqueLicense}
           <br />
-          Copyright © アダルトDVD高価買取の{company.name} All Rights Reserved.
+          Copyright © アダルトDVD買取の{company.name} All Rights Reserved.
         </div>
       </div>
     </footer>
