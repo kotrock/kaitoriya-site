@@ -247,6 +247,13 @@ export const resultsSummary = {
 // 買取コラム。記事本文は src/app/column/[slug]/page.js に実装します。
 export const columns = [
   {
+    slug: "dvd-takuhai-kaitori-flow",
+    title: "はじめてのDVD・ブルーレイ宅配買取の流れ｜5本から・初回特典あり",
+    excerpt:
+      "DVD・ブルーレイを宅配で売る流れを、申込みから入金まで4つのステップで説明します。5本から申込みOK。初めての方は本数に応じた特典があります。",
+    date: "2026-12-05",
+  },
+  {
     slug: "label-souba",
     title: "レーベル別の買取相場",
     excerpt:
