@@ -138,7 +138,7 @@ export default function Home() {
           <div className="w-full max-w-[880px] bg-white rounded-2xl p-8 md:p-10 mt-6 flex items-center gap-8 text-[#26221e] flex-wrap justify-center shadow-[0_16px_40px_rgba(179,36,43,0.15)] border-2 border-[#b3242b]/20">
             <div className="text-left shrink-0">
               <div className="text-[13px] font-bold text-[#b3242b]">
-                対象レーベル新作
+                新作（一部ジャンルを除く）
               </div>
               <div className="text-[15px] font-bold mt-1">
                 発売2週間以内・完品
