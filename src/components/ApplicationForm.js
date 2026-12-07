@@ -74,6 +74,7 @@ function computeItemCount(formData, course) {
 // 送信失敗時のGA4計測用に、エラーの種類をざっくり分類する（個人情報・本文は含めない）。
 function classifyError(status, message) {
   if (status === 413) return "too_large";
+  if (status === 429) return "rate_limited";
   if (status && status >= 500) return "server";
   if (message && /サイズ|枚/.test(message)) return "too_large";
   return "validation";
@@ -90,6 +91,9 @@ function setInputFiles(input, files) {
 
 const TURNSTILE_PENDING_MESSAGE =
   "確認がうまくいきませんでした。もう一度、確認のチェックが終わってから、送信してください。";
+
+const RATE_LIMITED_MESSAGE =
+  "送信が短時間に続いたため、受付を一時的に止めています。10分ほど時間をおいてから、もう一度お試しください。お急ぎの場合はお電話(022-343-1588)でもお問い合わせいただけます。";
 
 export default function ApplicationForm() {
   const boxBonusMinCount = getBoxBonusMinCount();
@@ -358,6 +362,18 @@ export default function ApplicationForm() {
         trackEvent("generate_lead_error", {
           form_name: "application",
           error_type: "too_large",
+        });
+        return;
+      }
+
+      // VercelのFirewallによる429 (送信しすぎの制限) もJSONかどうか未確認のため、
+      // res.json()を試みる前にステータスで判定する。
+      if (res.status === 429) {
+        setStatus("error");
+        setErrorMessage(RATE_LIMITED_MESSAGE);
+        trackEvent("generate_lead_error", {
+          form_name: "application",
+          error_type: "rate_limited",
         });
         return;
       }

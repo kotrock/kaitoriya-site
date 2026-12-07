@@ -9,6 +9,9 @@ import Turnstile, { TURNSTILE_ENABLED } from "@/components/Turnstile";
 const TURNSTILE_PENDING_MESSAGE =
   "確認がうまくいきませんでした。もう一度、確認のチェックが終わってから、送信してください。";
 
+const RATE_LIMITED_MESSAGE =
+  "送信が短時間に続いたため、受付を一時的に止めています。10分ほど時間をおいてから、もう一度お試しください。お急ぎの場合はお電話(022-343-1588)でもお問い合わせいただけます。";
+
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png"];
 
@@ -86,6 +89,15 @@ export default function ShippingConfirmForm() {
         method: "POST",
         body: formData,
       });
+
+      // VercelのFirewallによる429 (送信しすぎの制限) はJSONかどうか未確認のため、
+      // res.json()を試みる前にステータスで判定する。
+      if (res.status === 429) {
+        setStatus("error");
+        setErrorMessage(RATE_LIMITED_MESSAGE);
+        return;
+      }
+
       const data = await res.json();
       if (data.success) {
         setStatus("sent");
