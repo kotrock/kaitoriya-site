@@ -235,7 +235,7 @@ export default function DvdTakuhaiKaitoriFlowPage() {
             <ul className="list-disc list-inside text-sm leading-loose text-[#5c554d] flex flex-col gap-1">
               <li>お一人様1回です</li>
               <li>本査定で買取できない商品は本数に含みません</li>
-              <li>数量ボーナスとは併用できません（高いほうを適用）</li>
+              <li>まとめ買いボーナスとは併用できません（高いほうを適用）</li>
               <li>セット商品は1点として数えます</li>
               <li>段ボール持参+{boxBonus.amount}とは併用できます</li>
               <li>終了日は未定です。予告なく変更・終了する場合があります</li>

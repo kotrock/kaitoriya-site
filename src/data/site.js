@@ -89,12 +89,12 @@ export const minimumGuarantee = {
 // 初めてのご利用特典と数量ボーナスは併用不可で、該当する方は金額の高いほうのみが
 // 適用される旨の注意書き。FAQ・/campaign・特商法・利用規約・トップで共通利用する。
 export const bonusStackingNote =
-  "初めてのご利用特典と数量ボーナスは併用できません。初めてのご利用の方は、どちらか金額の高いほうが適用されます。";
+  "初めてのご利用特典とまとめ買いボーナスは併用できません。初めてのご利用の方は、どちらか金額の高いほうが適用されます。";
 
 // bonusStackingNoteと同じ内容の短縮版。トップの特典エリアなど表示スペースが
 // 限られる箇所向け。内容を変える場合はbonusStackingNoteとあわせて確認すること。
 export const bonusStackingNoteShort =
-  "①は数量ボーナスとは併用不可（高いほうを適用）";
+  "①はまとめ買いボーナスとは併用不可（高いほうを適用）";
 
 export const nav = [
   { href: "/#price", label: "買取価格表" },
@@ -334,23 +334,23 @@ export const faqs = [
   },
   {
     q: "初めてのご利用特典とは、どのようなキャンペーンですか？",
-    a: `当社を初めてご利用いただく方（お一人様1回限り）が対象です。${firstTimeBonusTiers.tier1.minCount}〜${firstTimeBonusTiers.tier1.maxCount}本で査定額に${firstTimeBonusTiers.tier1.bonus}、${firstTimeBonusTiers.tier2.minCount}本以上で${campaign.normalBonus}（キャンペーン期間中は${campaign.campaignBonus}）を上乗せいたします。ディスクのみ・レンタル落ち品は対象外です。セット商品（2枚組・3枚組等）は点数に関わらず1点としてカウントします。詳しい条件はキャンペーンページをご確認ください。`,
+    a: `当社を初めてご利用いただく方（お一人様1回限り）が対象です。${firstTimeBonusTiers.tier1.minCount}〜${firstTimeBonusTiers.tier1.maxCount}本で査定額に${firstTimeBonusTiers.tier1.bonus}、${firstTimeBonusTiers.tier2.minCount}本以上で${campaign.normalBonus}を上乗せいたします。ディスクのみ・レンタル落ち品は対象外です。セット商品（2枚組・3枚組等）は点数に関わらず1点としてカウントします。詳しい条件はキャンペーンページをご確認ください。`,
   },
   {
     q: "少ない本数でも特典はありますか？",
-    a: `はい。初めてご利用の方は${firstTimeBonusTiers.tier1.minCount}本から特典の対象です。${firstTimeBonusTiers.tier1.minCount}〜${firstTimeBonusTiers.tier1.maxCount}本で+${firstTimeBonusTiers.tier1.bonus}、${firstTimeBonusTiers.tier2.minCount}本以上で+${campaign.normalBonus}（キャンペーン期間中は+${campaign.campaignBonus}）です。ディスクのみ・レンタル落ち品は対象外、セット商品は点数に関わらず1点としてカウントします。お一人様1回限り、本査定で買取できない商品は本数に含みません。終了日は未定で、予告なく変更・終了する場合があります。`,
+    a: `はい。初めてご利用の方は${firstTimeBonusTiers.tier1.minCount}本から特典の対象です。${firstTimeBonusTiers.tier1.minCount}〜${firstTimeBonusTiers.tier1.maxCount}本で+${firstTimeBonusTiers.tier1.bonus}、${firstTimeBonusTiers.tier2.minCount}本以上で+${campaign.normalBonus}です。ディスクのみ・レンタル落ち品は対象外、セット商品は点数に関わらず1点としてカウントします。お一人様1回限り、本査定で買取できない商品は本数に含みません。終了日は未定で、予告なく変更・終了する場合があります。`,
   },
   {
     q: "査定額が低くても最低金額は保証されますか？",
-    a: `はい。初めてご利用の方が買取対象商品${minimumGuarantee.minCount}本以上をご発送いただいた場合、特典を含めた買取金額が最低${minimumGuarantee.amount}になるよう保証いたします（査定額と、適用される特典（初めてのご利用特典または数量ボーナスのうち金額の高いほう）の合計が${minimumGuarantee.amount}に満たない場合のみ${minimumGuarantee.amount}まで引き上げる保証で、特典に加えてさらに上乗せするものではありません）。お一人様1回限り、査定できない商品（コピー品・状態不良など）は本数に含みません。買取対象商品が${minimumGuarantee.minCount}本未満になった場合は対象外です。終了日は未定で、予告なく変更・終了する場合があります。`,
+    a: `はい。初めてご利用の方が買取対象商品${minimumGuarantee.minCount}本以上をご発送いただいた場合、特典を含めた買取金額が最低${minimumGuarantee.amount}になるよう保証いたします（査定額と、適用される特典（初めてのご利用特典またはまとめ買いボーナスのうち金額の高いほう）の合計が${minimumGuarantee.amount}に満たない場合のみ${minimumGuarantee.amount}まで引き上げる保証で、特典に加えてさらに上乗せするものではありません）。お一人様1回限り、査定できない商品（コピー品・状態不良など）は本数に含みません。買取対象商品が${minimumGuarantee.minCount}本未満になった場合は対象外です。終了日は未定で、予告なく変更・終了する場合があります。`,
   },
   {
-    q: "数量ボーナスと初めてのご利用特典は併用できますか？",
+    q: "まとめ買いボーナスと初めてのご利用特典は併用できますか？",
     a: bonusStackingNote,
   },
   {
     q: "セット商品は何点として数えますか？",
-    a: "2枚組・3枚組などのセット商品は、含まれるディスクの枚数に関わらず「1点」としてカウントいたします。初回利用キャンペーン、段ボール自前用意特典、数量ボーナス（まとめて売るとお得）の対象点数は、いずれもこの数え方で判定いたします。",
+    a: "2枚組・3枚組などのセット商品は、含まれるディスクの枚数に関わらず「1点」としてカウントいたします。初回利用キャンペーン、段ボール自前用意特典、まとめ買いボーナス（まとめて売るとお得）の対象点数は、いずれもこの数え方で判定いたします。",
   },
   {
     q: "イメージDVD・ブルーレイ（グラビア等）も買い取ってもらえますか？",

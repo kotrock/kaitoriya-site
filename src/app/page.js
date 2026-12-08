@@ -435,7 +435,7 @@ export default function Home() {
             ※2枚組・3枚組などのセット商品は、点数に関わらず1点としてカウントします。
           </p>
           <p className="text-xs text-[#726b5e] text-center">
-            ※一部ジャンルの作品は数量ボーナスの対象外です。
+            ※一部ジャンルの作品はまとめ買いボーナスの対象外です（本数にも含みません）。
           </p>
           <p className="text-xs text-[#726b5e] text-center">
             ※{bonusStackingNote}

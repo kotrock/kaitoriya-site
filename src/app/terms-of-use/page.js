@@ -40,7 +40,7 @@ const sections = [
   },
   {
     title: "第5条の2（買取特典・査定条件）",
-    body: `初めてご利用いただく方（お一人様1回限り）を対象に、${firstTimeBonusTiers.tier1.minCount}〜${firstTimeBonusTiers.tier1.maxCount}本で査定額に+${firstTimeBonusTiers.tier1.bonus}、${firstTimeBonusTiers.tier2.minCount}本以上で+${campaign.normalBonus}（キャンペーン期間中は+${campaign.campaignBonus}）を上乗せする特典を設けています。${bonusStackingNote}発送用の段ボールをご自身でご用意いただく場合は、ディスクのみ・レンタル品等を除く${getBoxBonusMinCount()}点以上で+${boxBonus.amount}の特典があります（2回目以降の方も対象です）。また、買取対象商品${minimumGuarantee.minCount}本以上の場合、特典を含めた買取金額が最低${minimumGuarantee.amount}になるよう保証します（査定額と、適用される特典の合計が${minimumGuarantee.amount}に満たない場合のみ${minimumGuarantee.amount}まで引き上げる保証で、特典に加えてさらに上乗せするものではありません。本査定で買取できない商品（コピー品・状態不良等）は本数に含みません。買取対象商品が${minimumGuarantee.minCount}本未満になった場合は対象外です）。同じ商品を複数お売りいただく場合、2本目以降は半額で査定します。DVDとブルーレイは別の商品として数え、同じタイトルの限定版と通常版は同じ商品として数えます。特典・キャンペーンの終了日は未定であり、予告なく内容を変更・終了する場合があります。`,
+    body: `初めてご利用いただく方（お一人様1回限り）を対象に、${firstTimeBonusTiers.tier1.minCount}〜${firstTimeBonusTiers.tier1.maxCount}本で査定額に+${firstTimeBonusTiers.tier1.bonus}、${firstTimeBonusTiers.tier2.minCount}本以上で+${campaign.normalBonus}を上乗せする特典を設けています。${bonusStackingNote}発送用の段ボールをご自身でご用意いただく場合は、ディスクのみ・レンタル品等を除く${getBoxBonusMinCount()}点以上で+${boxBonus.amount}の特典があります（2回目以降の方も対象です）。また、買取対象商品${minimumGuarantee.minCount}本以上の場合、特典を含めた買取金額が最低${minimumGuarantee.amount}になるよう保証します（査定額と、適用される特典の合計が${minimumGuarantee.amount}に満たない場合のみ${minimumGuarantee.amount}まで引き上げる保証で、特典に加えてさらに上乗せするものではありません。本査定で買取できない商品（コピー品・状態不良等）は本数に含みません。買取対象商品が${minimumGuarantee.minCount}本未満になった場合は対象外です）。同じ商品を複数お売りいただく場合、2本目以降は半額で査定します。DVDとブルーレイは別の商品として数え、同じタイトルの限定版と通常版は同じ商品として数えます。特典・キャンペーンの終了日は未定であり、予告なく内容を変更・終了する場合があります。`,
   },
   {
     title: "第6条（買取のキャンセル・返送等）",

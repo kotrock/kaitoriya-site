@@ -553,7 +553,7 @@ export default function AdultDvdKaitoriTakakuUruPage() {
                   <strong className="text-[#26221e]">
                     まとめて1回で送る：
                   </strong>
-                  点数が増えるほど有利になる仕組み（初回キャンペーン、数量ボーナス）があります。
+                  点数が増えるほど有利になる仕組み（初回キャンペーン、まとめ買いボーナス）があります。
                 </span>
               </li>
               <li className="flex gap-3 text-sm leading-loose text-[#5c554d]">

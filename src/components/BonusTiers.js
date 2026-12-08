@@ -9,7 +9,7 @@ function BonusTable({ title, label, tiers }) {
         {/* md以上: テーブル表示 */}
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full border-collapse text-sm">
-            <caption className="sr-only">{title}の数量ボーナス早見表</caption>
+            <caption className="sr-only">{title}のまとめ買いボーナス早見表</caption>
             <thead>
               <tr className="bg-[#26221e] text-white text-[13px]">
                 <th scope="col" className="py-3 px-5 text-left font-bold">
