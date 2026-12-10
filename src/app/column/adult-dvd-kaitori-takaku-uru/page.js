@@ -17,9 +17,10 @@ const PAGE_PATH = "/column/adult-dvd-kaitori-takaku-uru";
 const PAGE_URL = `${siteUrl}${PAGE_PATH}`;
 const PUBLISHED_DATE = "2026-10-06";
 
-const title = "アダルトDVDはどこで売るのが正解？買取方法4つを比較【2026年版】";
+const title =
+  "アダルトDVDを売りたい方へ｜どこで売るのが正解？売却方法4つを比較【2026年版】";
 const description =
-  "アダルトDVD・Blu-rayはどこで売るのが良いか迷っている方へ。フリマ・オークション・リサイクル店・宅配買取専門店の違いを比較し、手数料無料で売れる方法まで買取専門店が解説します。";
+  "アダルトDVD・Blu-rayを売りたい方へ。フリマ・オークション・リサイクル店・宅配買取専門店、売却方法4つの特徴と注意点を比較し、どこで売るのが向いているかを買取専門店が解説します。";
 const h1Title = "アダルトDVDはどこで売るのが正解？買取方法4つを比較";
 
 // キャンペーン有無はリクエスト時点の日付で判定する必要があるため、このページは
@@ -526,6 +527,17 @@ export default function AdultDvdKaitoriTakakuUruPage() {
                 {company.antiqueLicense}）
               </li>
             </ul>
+            <p className="text-sm leading-loose text-[#5c554d]">
+              買取条件や保証価格の詳細は、
+              <TrackedLink
+                href="/"
+                cta_location="article_mid_top"
+                className="text-[#b3242b] hover:underline"
+              >
+                アダルトDVD買取の高買屋（宅配・査定無料）
+              </TrackedLink>
+              でご確認いただけます。
+            </p>
             <ApplyCta cta_location="article_mid" />
           </section>
 
@@ -640,6 +652,18 @@ export default function AdultDvdKaitoriTakakuUruPage() {
           </section>
 
           <ApplyCta cta_location="article_end" />
+
+          <p className="text-sm leading-loose text-[#5c554d] text-center">
+            まとめて売るなら、
+            <TrackedLink
+              href="/"
+              cta_location="article_end_top"
+              className="text-[#b3242b] hover:underline"
+            >
+              アダルトDVD買取の高買屋（宅配・査定無料）
+            </TrackedLink>
+            をご確認ください。
+          </p>
 
           <div className="bg-white border border-[#ece6dc] rounded-2xl p-6 flex flex-col gap-3">
             <h2 className="text-base font-bold text-[#26221e]">関連ページ</h2>
