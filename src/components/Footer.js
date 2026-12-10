@@ -16,7 +16,9 @@ export default function Footer() {
               <br />
               {company.postalCode} {company.address}
               <br />
-              TEL：{company.phone}（受付 {company.phoneHours}）
+              TEL：{company.phone}（{company.phoneHours}）
+              <br />
+              Webのお申込みは{company.formHours}受付／ご返信は{company.replyHours}
             </div>
             <TrackedLink
               href="/application"

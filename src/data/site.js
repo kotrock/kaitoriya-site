@@ -22,6 +22,8 @@ export const company = {
   phone: "022-343-1588",
   phoneTel: "0223431588",
   phoneHours: "9時〜18時",
+  formHours: "24時間",
+  replyHours: "9時〜18時",
   email: "pbkaitori@gmail.com",
   businessDesc: "本・DVD・雑貨の販売",
   parentSite: "https://www.paradise-box.com/",
@@ -32,7 +34,7 @@ export const company = {
 
 export const storeVisit = {
   available: true,
-  note: "予約不要・24時間受付。査定額はその場で現金にてお支払いします。",
+  note: "予約不要・24時間持ち込みOK。査定額はその場で現金にてお支払いします。",
 };
 
 // 銀行振込・PayPay受け取りの条件。値を変更する場合はFAQ・利用規約・特定商取引法ページの記載も揃えて確認してください。
@@ -302,7 +304,7 @@ export const faqs = [
   },
   {
     q: "仮査定はどれぐらいの時間がかかりますか？",
-    a: "お問い合わせから最短当日〜2日程度で仮査定のご連絡をいたします。",
+    a: `お問い合わせから最短当日〜2日程度で仮査定のご連絡をいたします。（ご連絡は${company.replyHours}です。お申込みは${company.formHours}受け付けています）`,
   },
   {
     q: "ケースやジャケットがない場合でも買取可能ですか？",

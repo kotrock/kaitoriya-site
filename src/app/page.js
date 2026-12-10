@@ -77,8 +77,28 @@ export default function Home() {
         "Saturday",
         "Sunday",
       ],
-      opens: "09:00",
-      closes: "18:00",
+      opens: "00:00",
+      closes: "23:59",
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: company.phone,
+      contactType: "customer service",
+      availableLanguage: "ja",
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "09:00",
+        closes: "18:00",
+      },
     },
     priceRange: "¥¥",
   };
@@ -537,7 +557,7 @@ export default function Home() {
                 店舗への直接持ち込みも可能です
               </h2>
               <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-1">
-                {["予約不要", "24時間受付", "その場で現金払い"].map((h) => (
+                {["予約不要", "24時間持ち込みOK", "その場で現金払い"].map((h) => (
                   <span
                     key={h}
                     className="text-base sm:text-lg font-extrabold text-[#e8a97a]"
@@ -751,6 +771,9 @@ export default function Home() {
           >
             お電話でのお申込みは {company.phone}（{company.phoneHours}）
           </a>
+          <p className="text-[13px] text-white/85">
+            フォームからのお申込みは{company.formHours}受付（査定結果・お問い合わせへのご返信は{company.replyHours}）
+          </p>
         </div>
       </section>
     </>
