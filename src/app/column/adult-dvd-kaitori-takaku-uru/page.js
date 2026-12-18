@@ -506,7 +506,7 @@ export default function AdultDvdKaitoriTakakuUruPage() {
                 査定無料・送料無料・振込手数料{payoutOptions.bankFee}
               </li>
               <li>
-                初めての方は買取額アップ（{firstTimeBonusTiers.tier1.minCount}〜{firstTimeBonusTiers.tier1.maxCount}本で+{firstTimeBonusTiers.tier1.bonus}、{firstTimeBonusTiers.tier2.minCount}本以上で+{campaign.normalBonus}、キャンペーン期間中は期間限定の増額）。ディスクのみ・レンタル品等を除く。セット商品は1点として数える
+                初めての方は買取額アップ（{firstTimeBonusTiers.tier1.minCount}〜{firstTimeBonusTiers.tier1.maxCount}本で+{firstTimeBonusTiers.tier1.bonus}、{firstTimeBonusTiers.tier2.minCount}本以上で+{campaign.normalBonus}）。ディスクのみ・レンタル品等を除く。セット商品は1点として数える
               </li>
               <li>
                 事前に金額が分かる「仮査定」（全商品の背表紙が見える写真が必要。写真がない商品は最低価格での査定）
