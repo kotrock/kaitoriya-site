@@ -146,6 +146,20 @@ export async function POST(request) {
     );
   }
 
+  // スピード買取の段ボール選択・お支払い方法。クライアント側のrequired属性を
+  // すり抜けた場合の保険として、サーバー側でも必須であることを検証する。
+  // これらは申込み後の案内文（発送方法・支払い後の案内）を決める分岐に使うため、
+  // 空のまま処理すると誤った案内がお客様に届いてしまう。
+  if (course === "speed" && (!boxOption || !paymentMethod)) {
+    return Response.json(
+      {
+        success: false,
+        error: "発送用の段ボールとお支払い方法を選択してください。",
+      },
+      { status: 400 }
+    );
+  }
+
   const productImages = formData
     .getAll("images")
     .filter((entry) => entry instanceof File && entry.size > 0);
@@ -298,11 +312,11 @@ export async function POST(request) {
     "※セット商品（2枚組・3枚組等）は点数に関わらず1点としてカウントしてください（上記の合計点数は申告ベースのため、現物確認時に要再集計）。",
   ];
 
-  const courseNameForBody = course === "provisional" ? "仮査定" : "スピード査定";
+  const courseNameForBody = course === "provisional" ? "仮査定" : "スピード買取";
   const applicantSubject =
     course === "provisional"
       ? "【高買屋】仮査定のお申し込みを受け付けました"
-      : "【高買屋】スピード査定のお申し込みを受け付けました";
+      : "【高買屋】スピード買取のお申し込みを受け付けました";
 
   // 無料段ボールをご自身で用意いただいた場合のボーナスは、
   // 既存の box_option（ApplicationForm.js）・FAQと同じ内容で案内する。
@@ -311,6 +325,9 @@ export async function POST(request) {
     `段ボールをご自身でご用意いただくと、査定額に+${boxBonus.amount}プラス！（ディスクのみ・レンタル品等を除く${getBoxBonusMinCount()}点以上の場合）`,
     "-------------------------------------------",
   ].join("\n");
+
+  const boxSelfSupplied = boxOption.startsWith("自分で用意する");
+  const paymentIsBank = paymentMethod.startsWith("銀行振込");
 
   const applicantFlow =
     course === "provisional"
@@ -321,21 +338,28 @@ export async function POST(request) {
           "4. 正式査定額をご案内し、ご同意いただけましたらお振込みいたします",
         ]
       : [
-          "1. 商品を梱包の上、着払いにてご発送ください",
-          "　梱包方法は自由です（段ボール・袋など、お好きな方法で構いません）。",
-          "　無料の段ボールをご希望の方にはお送りいたします。",
+          "■ 次にしていただくこと",
+          boxSelfSupplied
+            ? "店からの連絡を待たずに、このまま発送していただけます。商品を箱や袋に入れてお送りください。"
+            : "無料の段ボールをお送りします。届いてから、商品を入れて発送してください。",
+          ...(boxSelfSupplied ? ["", boxBonusCallout] : []),
           "",
-          boxBonusCallout,
+          `・送り先：${company.postalCode} ${company.address} ${company.shipTo} 宛　電話 ${company.phone}`,
+          "・送り方：着払い（運送会社の指定はありません。発送や集荷はお客様でお手配ください）",
+          "・伝票：お名前・ご住所・電話番号を読みやすい字でご記入ください。店に届いたとき、どなたのお荷物か確認するためです",
+          "・発送した時点でご成約となり、以後のキャンセルはできません",
           "",
-          "2. 商品到着後、現物を確認の上、査定額を確定いたします",
-          "3. 査定額確定後、指定の口座へお振込みいたします",
-          "4. お振込み完了後、査定内訳などの詳細をメールにてご連絡いたします",
+          "■ 発送後の流れ",
+          "1. 商品の到着後、最短翌日に査定結果をメールでお知らせします",
+          paymentIsBank
+            ? "2. そのメールへの返信で、振込先口座をお知らせください。確認後にお振込みします"
+            : "2. お申し込み時のQRコードあてにお支払いします",
         ];
 
   const applicantCancelPolicy =
     course === "provisional"
       ? "仮査定額のご案内後、発送前であればいつでもキャンセル可能です（キャンセル料等は一切かかりません）。また、発送後の現物確認で正式査定額が仮査定額と大きく異なる場合はご返送も可能ですが、その際の返送料はお客様のご負担となります。本人確認書類等は、発送を決めていただいた段階で初めてご提出いただく形のため、仮査定のみをご希望の場合に本人確認書類をご提出いただく必要はございません。"
-      : "スピード査定は、商品を発送いただいた時点でご成約となります。発送前であればキャンセル可能ですが、発送後のキャンセルはお受けできません。査定額は当社の買取基準に基づき確定させていただきますので、あらかじめご了承ください。";
+      : "スピード買取は、商品を発送いただいた時点でご成約となります。発送前であればキャンセル可能ですが、発送後のキャンセルはお受けできません。査定額は当社の買取基準に基づき確定させていただきますので、あらかじめご了承ください。";
 
   const applicantText = [
     `${name} 様`,
@@ -348,7 +372,7 @@ export async function POST(request) {
     ...lines,
     "――――――――――――――――",
     "",
-    "■ 今後の流れ",
+    ...(course === "provisional" ? ["■ 今後の流れ"] : []),
     ...applicantFlow,
     "",
     "■ キャンセルについて",

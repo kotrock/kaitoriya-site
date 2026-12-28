@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { CheckCircleIcon } from "@/components/Icons";
 import { StepIndicator, SummaryRow } from "@/components/FormSteps";
-import { payoutOptions, boxBonus } from "@/data/site";
+import { company, payoutOptions, boxBonus } from "@/data/site";
 import { getBoxBonusMinCount } from "@/lib/campaign";
 import { trackEvent } from "@/lib/analytics";
 import Turnstile, { TURNSTILE_ENABLED } from "@/components/Turnstile";
@@ -25,7 +25,7 @@ const STEPS = ["コース選択", "お客様情報", "詳細", "確認"];
 const courseCopy = {
   speed: {
     label: "スピード買取（仮査定なし）",
-    desc: "画像添付不要。到着後すぐ査定・お振込み。査定額に関わらずキャンセル不可です。",
+    desc: "画像添付不要。到着後すぐ査定・お振込み。発送前ならキャンセルできます。発送後は、査定額に関わらずキャンセルできません。",
   },
   provisional: {
     label: "仮査定申請（仮査定あり）",
@@ -415,17 +415,63 @@ export default function ApplicationForm() {
   }
 
   if (status === "sent") {
+    const boxSelfSupplied = (summary.box_option || "").startsWith("自分で用意する");
     return (
       <div className="max-w-[700px] mx-auto bg-white border border-[#ece6dc] rounded-2xl p-10 text-center flex flex-col gap-3">
         <CheckCircleIcon className="w-9 h-9 text-[#2f9e5c] mx-auto" />
         <h3 className="text-lg font-bold text-[#26221e]">
           お申し込みを受け付けました
         </h3>
-        <p className="text-sm text-[#5c554d]">
-          {course === "provisional"
-            ? "店舗にて仮査定を行い、最短当日〜2日程度でご連絡いたします。内容にご納得いただけましたら発送手続きをご案内します。"
-            : "最短翌日にご連絡・お振込みいたします。段ボールが届き次第、商品をご準備ください。"}
-        </p>
+        {course === "provisional" ? (
+          <p className="text-sm text-[#5c554d]">
+            店舗にて仮査定を行い、最短当日〜2日程度でご連絡いたします。内容にご納得いただけましたら発送手続きをご案内します。
+          </p>
+        ) : (
+          <div className="text-left flex flex-col gap-6">
+            <div className="text-center">
+              <p className="text-base font-bold text-[#26221e]">
+                {boxSelfSupplied ? "このまま発送していただけます" : "無料の段ボールをお送りします"}
+              </p>
+              <p className="text-xs text-[#5c554d] mt-1">
+                {boxSelfSupplied ? "店からの連絡を待つ必要はありません" : "届いてから発送してください"}
+              </p>
+            </div>
+
+            <ol className="flex flex-col gap-4">
+              <li>
+                <p className="text-sm font-bold text-[#26221e]">
+                  1. {boxSelfSupplied ? "商品を箱や袋に入れる" : "届いた段ボールに商品を入れる"}
+                </p>
+              </li>
+              <li>
+                <p className="text-sm font-bold text-[#26221e]">2. 伝票を書く</p>
+                <p className="text-xs text-[#5c554d] mt-0.5">
+                  お名前・ご住所・電話番号を読みやすい字で
+                </p>
+              </li>
+              <li>
+                <p className="text-sm font-bold text-[#26221e]">3. 着払いで送る</p>
+                <p className="text-xs text-[#5c554d] mt-0.5">
+                  運送会社はどこでも大丈夫です
+                </p>
+              </li>
+            </ol>
+
+            <div className="border border-[#ece6dc] rounded-xl p-4 text-sm text-[#5c554d] leading-relaxed">
+              <p className="whitespace-nowrap">{company.postalCode}</p>
+              <p>{company.address}</p>
+              <p className="font-bold text-[#26221e] whitespace-nowrap">
+                {company.shipTo} 宛
+              </p>
+              <p className="whitespace-nowrap">電話 {company.phone}</p>
+            </div>
+
+            <p className="text-xs text-[#5c554d] text-center">
+              同じ内容をメールでもお送りしています。届かないときは{company.phone}（
+              {company.phoneHours}）へ
+            </p>
+          </div>
+        )}
       </div>
     );
   }
@@ -664,11 +710,19 @@ export default function ApplicationForm() {
           <div className="flex flex-col gap-4">
             <h3 className="text-base font-bold text-[#26221e]">
               発送用の段ボール
+              {course === "speed" && (
+                <span className="text-[#b3242b]"> （必須）</span>
+              )}
             </h3>
             <p className="text-xs text-[#726b5e] leading-relaxed">
               高買屋では5箱まで無料で発送用の段ボールをお送りいたします。ご自身でご用意いただくと査定額に＋{boxBonus.amount}上乗せいたします（ディスクのみ・レンタル品等を除く{boxBonusMinCount}点以上の場合。セット商品は点数に関わらず1点としてカウントします）。
             </p>
-            <select name="box_option" className={inputCls} defaultValue="">
+            <select
+              name="box_option"
+              className={inputCls}
+              defaultValue=""
+              required={course === "speed"}
+            >
               <option value="" disabled>
                 選択してください
               </option>
