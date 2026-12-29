@@ -8,7 +8,7 @@ export const contentType = "image/png";
 
 const TITLE = "高買屋";
 const TAGLINE = "アダルトDVD・ブルーレイ宅配買取";
-const BADGE = "送料・査定・振込手数料0円";
+const BADGE = "送料・査定0円／PayPay受取+300円";
 
 async function loadGoogleFont(weight, text) {
   const url = `https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@${weight}&text=${encodeURIComponent(

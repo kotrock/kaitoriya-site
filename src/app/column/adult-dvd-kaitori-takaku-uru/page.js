@@ -115,7 +115,7 @@ const articleFaqs = [
   },
   {
     q: "手数料はかかりますか？",
-    a: `査定・送料・振込手数料のすべて${payoutOptions.bankFee}です。`,
+    a: `査定・送料は無料です。振込手数料は、銀行振込の場合${payoutOptions.bankFee}（買取金額から差し引きます）、PayPayの場合は無料です。`,
   },
 ];
 
