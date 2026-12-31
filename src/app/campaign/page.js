@@ -118,7 +118,7 @@ export default function CampaignPage() {
                 特典額（本数ごと）
               </h2>
               <p className="text-xs text-[#726b5e] mt-1">
-                初回特典（{firstTimeBonusTiers.tier1.minCount}本から）の終了日は未定です。予告なく変更・終了する場合があります。
+                初回特典（{firstTimeBonusTiers.tier1.minCount}本から）の終了日は2027年2月28日までです。予告なく変更・終了する場合があります。
               </p>
             </div>
             <div className="bg-[#f7f3ee] rounded-xl overflow-hidden border border-[#ece6dc]">
@@ -158,7 +158,7 @@ export default function CampaignPage() {
               ※発送用の段ボールをご自身でご用意いただく場合は、別途{boxBonus.amount}の特典があります（ディスクのみ・レンタル品等を除く{getBoxBonusMinCount()}点以上が対象。2回目以降の方も対象です。終了日は未定で、予告なく変更・終了する場合があります）。
             </p>
             <p className="text-xs text-[#726b5e] leading-relaxed">
-              ※買取対象商品{minimumGuarantee.minCount}本以上の場合、特典を含めた買取金額が最低{minimumGuarantee.amount}になるよう保証いたします（査定額と、適用される特典の合計が{minimumGuarantee.amount}に満たない場合のみ{minimumGuarantee.amount}まで引き上げる保証で、特典に加えてさらに上乗せするものではありません。本査定で買取できない商品は本数に含みません。終了日は未定で、予告なく変更・終了する場合があります）。銀行振込で振込手数料（{payoutOptions.bankFee}）を差し引いた後でも、この保証額を下回りません。
+              ※買取対象商品{minimumGuarantee.minCount}本以上の場合、特典を含めた買取金額が最低{minimumGuarantee.amount}になるよう保証いたします（査定額と、適用される特典の合計が{minimumGuarantee.amount}に満たない場合のみ{minimumGuarantee.amount}まで引き上げる保証で、特典に加えてさらに上乗せするものではありません。本査定で買取できない商品は本数に含みません。終了日は2027年2月28日までで、予告なく変更・終了する場合があります）。銀行振込で振込手数料（{payoutOptions.bankFee}）を差し引いた後でも、この保証額を下回りません。
             </p>
             <p className="text-xs text-[#726b5e] leading-relaxed">
               ※{bonusStackingNote}

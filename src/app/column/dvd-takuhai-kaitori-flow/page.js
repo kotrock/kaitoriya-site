@@ -238,7 +238,7 @@ export default function DvdTakuhaiKaitoriFlowPage() {
               <li>まとめ買いボーナスとは併用できません（高いほうを適用）</li>
               <li>セット商品は1点として数えます</li>
               <li>段ボール持参+{boxBonus.amount}とは併用できます</li>
-              <li>終了日は未定です。予告なく変更・終了する場合があります</li>
+              <li>終了日は2027年2月28日までです。予告なく変更・終了する場合があります</li>
             </ul>
             <p className="text-sm text-[#5c554d]">
               特典の詳しい条件は

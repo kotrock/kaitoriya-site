@@ -288,7 +288,7 @@ export default function Home() {
                 　※{bonusStackingNoteShort}
               </p>
               <p className="text-[11px] text-[#9a9386] leading-relaxed break-keep">
-                ※終了日は未定。予告なく変更・終了する場合があります
+                ※①・最低保証の終了日は2027年2月28日まで。予告なく変更・終了する場合があります
                 {"　"}
                 <Link
                   href="/campaign"

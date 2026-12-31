@@ -54,9 +54,9 @@ export const campaign = {
   endDate: "2026-11-02",
 };
 
-// 初回ご利用特典の本数区分。tier1は新条件（newBonusConditions参照）の適用期間中のみ
-// 対象となる本数帯で、期間外は従来どおりtier2（10本以上）のみが特典対象となる。
-// tier2の金額は通常時campaign.normalBonus、キャンペーン中（campaign参照）はcampaignBonus。
+// 初回ご利用特典の本数区分。終了日は2027年2月28日まで（表示文言側で管理。この
+// オブジェクト自体に期限フィールドはない）。tier2の金額は通常時campaign.normalBonus、
+// キャンペーン中（campaign参照）はcampaignBonus。
 export const firstTimeBonusTiers = {
   tier1: { minCount: 5, maxCount: 9, bonus: "500円" },
   tier2: { minCount: 10 },
@@ -82,7 +82,8 @@ export const boxBonus = {
 // 初めてのご利用で買取対象商品がminCount本以上の場合の、特典を含めた買取金額の最低保証。
 // 査定額＋適用される特典（初めてのご利用特典または数量ボーナスのうち金額の高いほう。
 // 両者は併用不可）の合計がamountに満たない場合のみamountまで引き上げる（特典に加えて
-// さらに上乗せするものではない）。期限を設けず継続する（終了日は未定）。
+// さらに上乗せするものではない）。終了日は2027年2月28日まで（表示文言側で管理。
+// このオブジェクト自体に期限フィールドはない）。
 export const minimumGuarantee = {
   amount: "1,000円",
   minCount: 5,
@@ -340,11 +341,11 @@ export const faqs = [
   },
   {
     q: "少ない本数でも特典はありますか？",
-    a: `はい。初めてご利用の方は${firstTimeBonusTiers.tier1.minCount}本から特典の対象です。${firstTimeBonusTiers.tier1.minCount}〜${firstTimeBonusTiers.tier1.maxCount}本で+${firstTimeBonusTiers.tier1.bonus}、${firstTimeBonusTiers.tier2.minCount}本以上で+${campaign.normalBonus}です。ディスクのみ・レンタル落ち品は対象外、セット商品は点数に関わらず1点としてカウントします。お一人様1回限り、本査定で買取できない商品は本数に含みません。終了日は未定で、予告なく変更・終了する場合があります。`,
+    a: `はい。初めてご利用の方は${firstTimeBonusTiers.tier1.minCount}本から特典の対象です。${firstTimeBonusTiers.tier1.minCount}〜${firstTimeBonusTiers.tier1.maxCount}本で+${firstTimeBonusTiers.tier1.bonus}、${firstTimeBonusTiers.tier2.minCount}本以上で+${campaign.normalBonus}です。ディスクのみ・レンタル落ち品は対象外、セット商品は点数に関わらず1点としてカウントします。お一人様1回限り、本査定で買取できない商品は本数に含みません。終了日は2027年2月28日までで、予告なく変更・終了する場合があります。`,
   },
   {
     q: "査定額が低くても最低金額は保証されますか？",
-    a: `はい。初めてご利用の方が買取対象商品${minimumGuarantee.minCount}本以上をご発送いただいた場合、特典を含めた買取金額が最低${minimumGuarantee.amount}になるよう保証いたします（査定額と、適用される特典（初めてのご利用特典またはまとめ買いボーナスのうち金額の高いほう）の合計が${minimumGuarantee.amount}に満たない場合のみ${minimumGuarantee.amount}まで引き上げる保証で、特典に加えてさらに上乗せするものではありません）。銀行振込で振込手数料（${payoutOptions.bankFee}）を差し引いた後でも、この保証額を下回りません。お一人様1回限り、査定できない商品（コピー品・状態不良など）は本数に含みません。買取対象商品が${minimumGuarantee.minCount}本未満になった場合は対象外です。終了日は未定で、予告なく変更・終了する場合があります。`,
+    a: `はい。初めてご利用の方が買取対象商品${minimumGuarantee.minCount}本以上をご発送いただいた場合、特典を含めた買取金額が最低${minimumGuarantee.amount}になるよう保証いたします（査定額と、適用される特典（初めてのご利用特典またはまとめ買いボーナスのうち金額の高いほう）の合計が${minimumGuarantee.amount}に満たない場合のみ${minimumGuarantee.amount}まで引き上げる保証で、特典に加えてさらに上乗せするものではありません）。銀行振込で振込手数料（${payoutOptions.bankFee}）を差し引いた後でも、この保証額を下回りません。お一人様1回限り、査定できない商品（コピー品・状態不良など）は本数に含みません。買取対象商品が${minimumGuarantee.minCount}本未満になった場合は対象外です。終了日は2027年2月28日までで、予告なく変更・終了する場合があります。`,
   },
   {
     q: "まとめ買いボーナスと初めてのご利用特典は併用できますか？",
