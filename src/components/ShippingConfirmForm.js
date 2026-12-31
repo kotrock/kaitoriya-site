@@ -5,6 +5,7 @@ import Image from "next/image";
 import { CheckCircleIcon } from "@/components/Icons";
 import { trackEvent } from "@/lib/analytics";
 import Turnstile, { TURNSTILE_ENABLED } from "@/components/Turnstile";
+import { company } from "@/data/site";
 
 const TURNSTILE_PENDING_MESSAGE =
   "確認がうまくいきませんでした。もう一度、確認のチェックが終わってから、送信してください。";
@@ -122,9 +123,40 @@ export default function ShippingConfirmForm() {
         <h3 className="text-lg font-bold text-[#26221e]">
           発送確定情報を受け付けました
         </h3>
-        <p className="text-sm text-[#5c554d]">
-          内容を確認の上、店舗より商品の発送についてご案内いたします。このまま商品のご発送準備をお進めください。
-        </p>
+
+        <div className="text-left flex flex-col gap-6">
+          <ol className="flex flex-col gap-4">
+            <li>
+              <p className="text-sm font-bold text-[#26221e]">
+                1. 段ボールに商品を入れる
+              </p>
+            </li>
+            <li>
+              <p className="text-sm font-bold text-[#26221e]">
+                2. 下の送り先へ着払いで発送
+              </p>
+              <p className="text-xs text-[#5c554d] mt-0.5">
+                運送会社はどこでも大丈夫です。着払いで送料はかかりません
+              </p>
+            </li>
+            <li>
+              <p className="text-sm font-bold text-[#26221e]">
+                3. 商品到着後、正式な査定額をメールでご案内
+              </p>
+            </li>
+          </ol>
+
+          <div className="border border-[#ece6dc] rounded-xl p-4 text-sm text-[#5c554d] leading-relaxed">
+            <p className="whitespace-nowrap">{company.postalCode}</p>
+            <p>{company.address}</p>
+            <p className="font-bold text-[#26221e]">{company.shipTo} 宛</p>
+            <p className="whitespace-nowrap">電話 {company.phone}</p>
+          </div>
+
+          <p className="text-xs text-[#5c554d] text-center">
+            伝票のご依頼主欄にお名前をはっきりお書きください（申込み時と同じお名前）
+          </p>
+        </div>
       </div>
     );
   }

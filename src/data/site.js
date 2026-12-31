@@ -18,7 +18,7 @@ export const company = {
   representative: "守屋 貴博",
   postalCode: "〒981-3111",
   address: "宮城県仙台市泉区松森字坂下1-1",
-  shipTo: "パラダイスＢＯＸ仙台店",
+  shipTo: "高買屋（パラダイスＢＯＸ仙台店内）",
   phone: "022-343-1588",
   phoneTel: "0223431588",
   phoneHours: "9時〜18時",

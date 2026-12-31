@@ -460,9 +460,7 @@ export default function ApplicationForm() {
             <div className="border border-[#ece6dc] rounded-xl p-4 text-sm text-[#5c554d] leading-relaxed">
               <p className="whitespace-nowrap">{company.postalCode}</p>
               <p>{company.address}</p>
-              <p className="font-bold text-[#26221e] whitespace-nowrap">
-                {company.shipTo} 宛
-              </p>
+              <p className="font-bold text-[#26221e]">{company.shipTo} 宛</p>
               <p className="whitespace-nowrap">電話 {company.phone}</p>
             </div>
 
