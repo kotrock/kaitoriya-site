@@ -1,16 +1,29 @@
 import Link from "next/link";
-import PageHero from "@/components/PageHero";
+import ColumnHero from "@/components/column/ColumnHero";
+import ArticleBreadcrumb from "@/components/column/ArticleBreadcrumb";
+import TableOfContents from "@/components/column/TableOfContents";
+import ArticleSection from "@/components/column/ArticleSection";
+import NoteBox from "@/components/column/NoteBox";
+import RelatedColumns from "@/components/column/RelatedColumns";
+import TrackedLink from "@/components/TrackedLink";
 import { columns } from "@/data/site";
+import { estimateReadMinutes } from "@/lib/readingTime";
 
-const column = columns.find((c) => c.slug === "label-souba");
+const SLUG = "label-souba";
+const column = columns.find((c) => c.slug === SLUG);
 
 export const metadata = {
   title: `${column.title} | 買取コラム | アダルトDVD買取の高買屋`,
   description: column.excerpt,
   alternates: {
-    canonical: "/column/label-souba",
+    canonical: `/column/${SLUG}`,
   },
 };
+
+const tocSections = [
+  { id: "labels", label: "主なレーベルの傾向" },
+  { id: "points", label: "買取価格を左右する主なポイント" },
+];
 
 const labelNotes = [
   {
@@ -31,64 +44,77 @@ const labelNotes = [
   },
 ];
 
+const points = [
+  "発売からの経過期間（新しいものほど高評価になりやすい）",
+  "完品かどうか（ケース・ジャケット・帯の有無）",
+  "傷や汚れ、レンタル落ちの有無",
+  "まとめて売る本数（まとめ買いボーナスの対象になる場合があります）",
+];
+
 export default function LabelSoubaPage() {
+  const readMinutes = estimateReadMinutes([
+    "アダルトDVD・ブルーレイの買取価格は、発売時期や状態だけでなくレーベルによっても傾向が変わります。人気の高いレーベルほど流通量に対して需要が根強く、査定額が高くなりやすい一方、同じレーベルでも発売時期や保管状態によって金額は大きく変動します。ここでは代表的なレーベルの一般的な傾向をご紹介します。",
+    ...labelNotes.flatMap((l) => [l.name, l.note]),
+    "このほか、アイポケ・アタッカーズ・プレミアム・フィッチ・ワンズなどのレーベルも積極的に買取しております。レーベルの知名度だけでなく、収録内容や出演者の人気度によっても評価は変わります。",
+    ...points,
+  ]);
+
   return (
     <>
-      <PageHero
-        eyebrow="COLUMN"
+      <ColumnHero
         title={column.title}
         lead="発売時期・状態に加えて、レーベルによる傾向を知っておくと査定額の目安がつかみやすくなります。"
+        readMinutes={readMinutes}
       />
-      <section className="w-full px-6 md:px-8 py-14">
-        <article className="max-w-[700px] mx-auto flex flex-col gap-8">
-          <p className="text-sm leading-loose text-[#5c554d]">
-            アダルトDVD・ブルーレイの買取価格は、発売時期や状態だけでなくレーベルによっても傾向が変わります。人気の高いレーベルほど流通量に対して需要が根強く、査定額が高くなりやすい一方、同じレーベルでも発売時期や保管状態によって金額は大きく変動します。ここでは代表的なレーベルの一般的な傾向をご紹介します。
-          </p>
+      <section className="w-full px-6 md:px-8 py-8 md:py-14">
+        <article className="max-w-[700px] mx-auto flex flex-col gap-10">
+          <div className="flex flex-col gap-4 sm:gap-5">
+            <ArticleBreadcrumb current={column.title} />
+            <p className="text-base leading-[1.9] text-[#5c554d]">
+              アダルトDVD・ブルーレイの買取価格は、発売時期や状態だけでなくレーベルによっても傾向が変わります。人気の高いレーベルほど流通量に対して需要が根強く、査定額が高くなりやすい一方、同じレーベルでも発売時期や保管状態によって金額は大きく変動します。ここでは代表的なレーベルの一般的な傾向をご紹介します。
+            </p>
+          </div>
 
-          <div className="flex flex-col gap-5">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              主なレーベルの傾向
-            </h2>
+          <TableOfContents sections={tocSections} />
+
+          <ArticleSection id="labels" title="主なレーベルの傾向" gap="gap-5">
             {labelNotes.map((l) => (
               <div key={l.name} className="flex flex-col gap-1.5">
                 <h3 className="text-base font-bold text-[#26221e]">
                   {l.name}
                 </h3>
-                <p className="text-sm leading-loose text-[#5c554d]">
+                <p className="text-base leading-[1.9] text-[#5c554d]">
                   {l.note}
                 </p>
               </div>
             ))}
-            <p className="text-sm leading-loose text-[#5c554d]">
+            <p className="text-base leading-[1.9] text-[#5c554d]">
               このほか、アイポケ・アタッカーズ・プレミアム・フィッチ・ワンズなどのレーベルも積極的に買取しております。レーベルの知名度だけでなく、収録内容や出演者の人気度によっても評価は変わります。
             </p>
-          </div>
+          </ArticleSection>
 
-          <div className="flex flex-col gap-3">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              買取価格を左右する主なポイント
-            </h2>
-            <ul className="list-disc list-inside text-sm leading-loose text-[#5c554d] flex flex-col gap-1">
-              <li>発売からの経過期間（新しいものほど高評価になりやすい）</li>
-              <li>完品かどうか（ケース・ジャケット・帯の有無）</li>
-              <li>傷や汚れ、レンタル落ちの有無</li>
-              <li>まとめて売る本数（まとめ買いボーナスの対象になる場合があります）</li>
+          <ArticleSection id="points" title="買取価格を左右する主なポイント" gap="gap-3">
+            <ul className="list-disc list-inside text-base leading-[1.9] text-[#5c554d] flex flex-col gap-1">
+              {points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
             </ul>
-          </div>
+          </ArticleSection>
 
-          <div className="bg-[#f7f3ee] rounded-2xl p-6">
-            <p className="text-xs text-[#726b5e] leading-relaxed">
+          <NoteBox tone="caution">
+            <p>
               ※上記は一般的な傾向のご紹介であり、個別の作品や具体的な買取金額を保証するものではありません。実際の査定額は発売時期・状態・キャンペーンの有無などにより変動します。正確な金額は無料査定でご確認ください。
             </p>
-          </div>
+          </NoteBox>
 
           <div className="flex flex-wrap gap-3 justify-center">
-            <Link
+            <TrackedLink
               href="/application"
+              cta_location="article_end"
               className="bg-[#b3242b] text-white text-sm font-bold py-3.5 px-8 rounded-full hover:bg-[#8f1c22]"
             >
               今すぐ無料査定を申し込む
-            </Link>
+            </TrackedLink>
             <Link
               href="/#price"
               className="border border-[#d8d2c8] text-[#5c554d] text-sm font-bold py-3.5 px-8 rounded-full hover:bg-[#f7f3ee]"
@@ -96,6 +122,8 @@ export default function LabelSoubaPage() {
               買取価格表を見る
             </Link>
           </div>
+
+          <RelatedColumns currentSlug={SLUG} />
 
           <div className="text-center">
             <Link

@@ -1,6 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import PageHero from "@/components/PageHero";
+import ColumnHero from "@/components/column/ColumnHero";
+import ArticleBreadcrumb from "@/components/column/ArticleBreadcrumb";
+import TableOfContents from "@/components/column/TableOfContents";
+import ArticleSection from "@/components/column/ArticleSection";
+import StepList from "@/components/column/StepList";
+import RelatedColumns from "@/components/column/RelatedColumns";
 import TrackedLink from "@/components/TrackedLink";
 import {
   firstTimeBonusTiers,
@@ -13,22 +18,26 @@ import {
   getCurrentBonus,
   getBoxBonusMinCount,
 } from "@/lib/campaign";
+import { estimateReadMinutes } from "@/lib/readingTime";
+
+const SLUG = "dvd-takuhai-kaitori-flow";
 
 const title =
   "はじめてのDVD・ブルーレイ宅配買取の流れ｜5本から・初回特典あり | アダルトDVD買取の高買屋";
 const description =
   "DVD・ブルーレイを宅配で売る流れを、申込みから入金まで4つのステップで説明します。5本から申込みOK。送料・査定は無料、銀行振込は手数料300円（PayPayは無料で+300円）。初めての方は本数に応じた特典があります。";
+const h1Title = "はじめてのDVD・ブルーレイ宅配買取 申込みから入金までの流れ";
 
 export const metadata = {
   title,
   description,
   alternates: {
-    canonical: "/column/dvd-takuhai-kaitori-flow",
+    canonical: `/column/${SLUG}`,
   },
   openGraph: {
     title,
     description,
-    url: "/column/dvd-takuhai-kaitori-flow",
+    url: `/column/${SLUG}`,
     siteName: "高買屋",
     locale: "ja_JP",
     type: "website",
@@ -58,6 +67,13 @@ export const metadata = {
 // 静的生成のまま固定化せず、短い間隔でISR再生成する。
 export const revalidate = 60;
 
+const tocSections = [
+  { id: "minimum-count", label: `${firstTimeBonusTiers.tier1.minCount}本から申し込めます` },
+  { id: "flow", label: "申込みから入金までの流れ" },
+  { id: "bonus", label: "初めての方の特典" },
+  { id: "before-appraisal", label: "査定の前に知っておきたいこと" },
+];
+
 export default function DvdTakuhaiKaitoriFlowPage() {
   const campaignActive = isCampaignActive();
   const boxBonusMinCount = getBoxBonusMinCount();
@@ -67,39 +83,84 @@ export default function DvdTakuhaiKaitoriFlowPage() {
     Number(getCurrentBonus().replace(/[^0-9]/g, "")) +
     Number(boxBonus.amount.replace(/[^0-9]/g, ""));
 
+  const steps = [
+    {
+      title: "申込みフォームから申し込む",
+      body: "本人確認書類のご提出が必要です（スピードコースは申込み時に、仮査定コースは発送手続き時にご提出いただきます）。",
+    },
+    {
+      title: "商品を段ボールに詰めて送る",
+      body: (
+        <>
+          着払いで送れます。段ボールをご自身で用意した場合は+
+          <strong className="font-bold text-[#b3242b]">{boxBonus.amount}</strong>
+          （ディスクのみ・レンタル品等を除く{boxBonusMinCount}点以上）。初めての方も2回目以降の方も対象で、初回特典と併用できます（例：初めて12本＋段ボール用意 → +
+          <strong className="font-bold text-[#b3242b]">
+            {exampleBonusTotal.toLocaleString("ja-JP")}円
+          </strong>
+          ）。
+        </>
+      ),
+    },
+    {
+      title: "査定結果をメールでお知らせ",
+      body: "商品到着後、現物を確認のうえ査定結果をメールでご連絡いたします。",
+    },
+    {
+      title: "お支払い",
+      body: (
+        <>
+          銀行振込（手数料{payoutOptions.bankFee}）またはPayPay。PayPayで受け取ると+
+          <strong className="font-bold text-[#b3242b]">
+            {payoutOptions.paypayBonus}
+          </strong>
+          。銀行振込の場合、振込先口座は査定結果のメールでお伺いします。
+        </>
+      ),
+    },
+  ];
+
+  const readMinutes = estimateReadMinutes([
+    "棚で眠っているDVDやブルーレイ。お店に持っていくのは手間でも、宅配買取なら家から送るだけです。このページでは、高買屋で初めて売るときの流れと、初めての方の特典をまとめました。",
+    "DVD・ブルーレイ（イメージDVD・BD含む）は5本から買取可能です。アダルトコミックのみの場合は10冊以上、仮査定申請でのみお申し込みいただけます。送料・査定は無料です（送料は着払い、段ボールは5箱まで無料）。銀行振込は手数料300円、PayPayは無料で+300円です",
+    "申込みフォームから申し込む本人確認書類のご提出が必要です商品を段ボールに詰めて送る着払いで送れます査定結果をメールでお知らせ商品到着後現物を確認のうえ査定結果をメールでご連絡いたしますお支払い銀行振込またはPayPay",
+    "初回・5本以上なら、特典込みで最低1,000円を保証します（条件あり）。お一人様1回です。本査定で買取できない商品は本数に含みません。まとめ買いボーナスとは併用できません。セット商品は1点として数えます。段ボール持参とは併用できます。終了日は2027年2月28日までです。",
+    "同じ商品の2本目以降は買取金額が半額になります。限定版は通常版と同じ扱いです。",
+  ]);
+
   return (
     <>
-      <PageHero
-        eyebrow="COLUMN"
-        title="はじめてのDVD・ブルーレイ宅配買取 申込みから入金までの流れ"
+      <ColumnHero
+        title={h1Title}
+        readMinutes={readMinutes}
+        eyecatch={{
+          src: "/dvd_flow_eyecatch.png",
+          alt: "はじめてのDVD・ブルーレイ宅配買取 申込みから入金までの流れ",
+          width: 1200,
+          height: 630,
+        }}
       />
-      <section className="w-full px-6 md:px-8 pt-10">
-        <div className="max-w-[700px] mx-auto rounded-2xl overflow-hidden border border-[#ece6dc]">
-          <Image
-            src="/dvd_flow_eyecatch.png"
-            alt="はじめてのDVD・ブルーレイ宅配買取 申込みから入金までの流れ"
-            width={1200}
-            height={630}
-            className="w-full h-auto"
-          />
-        </div>
-      </section>
       <section className="w-full px-6 md:px-8 py-8 md:py-14">
         <article className="max-w-[700px] mx-auto flex flex-col gap-10">
-          <div className="flex flex-col gap-3">
-            <p className="text-sm leading-loose text-[#5c554d]">
-              棚で眠っているDVDやブルーレイ。お店に持っていくのは手間でも、宅配買取なら家から送るだけです。
-            </p>
-            <p className="text-sm leading-loose text-[#5c554d]">
-              このページでは、高買屋で初めて売るときの流れと、初めての方の特典をまとめました。
-            </p>
+          <div className="flex flex-col gap-4 sm:gap-5">
+            <ArticleBreadcrumb current="はじめてのDVD・ブルーレイ宅配買取の流れ" />
+            <div className="flex flex-col gap-3">
+              <p className="text-base leading-[1.9] text-[#5c554d]">
+                棚で眠っているDVDやブルーレイ。お店に持っていくのは手間でも、宅配買取なら家から送るだけです。
+              </p>
+              <p className="text-base leading-[1.9] text-[#5c554d]">
+                このページでは、高買屋で初めて売るときの流れと、初めての方の特典をまとめました。
+              </p>
+            </div>
           </div>
 
-          <div className="flex flex-col gap-4">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              {firstTimeBonusTiers.tier1.minCount}本から申し込めます
-            </h2>
-            <ul className="list-disc list-inside text-sm leading-loose text-[#5c554d] flex flex-col gap-1.5">
+          <TableOfContents sections={tocSections} />
+
+          <ArticleSection
+            id="minimum-count"
+            title={`${firstTimeBonusTiers.tier1.minCount}本から申し込めます`}
+          >
+            <ul className="list-disc list-inside text-base leading-[1.9] text-[#5c554d] flex flex-col gap-1.5">
               <li>
                 DVD・ブルーレイ（イメージDVD・BD含む）は
                 {firstTimeBonusTiers.tier1.minCount}本から買取可能です
@@ -111,12 +172,9 @@ export default function DvdTakuhaiKaitoriFlowPage() {
                 送料・査定は無料です（送料は着払い、段ボールは5箱まで無料）。銀行振込は手数料300円、PayPayは無料で+300円です
               </li>
             </ul>
-          </div>
+          </ArticleSection>
 
-          <div className="flex flex-col gap-4">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              申込みから入金までの流れ
-            </h2>
+          <ArticleSection id="flow" title="申込みから入金までの流れ">
             <div className="hidden md:block">
               <Image
                 src="/dvd_flow_steps_pc.png"
@@ -135,37 +193,7 @@ export default function DvdTakuhaiKaitoriFlowPage() {
                 className="w-full h-auto rounded-xl"
               />
             </div>
-            <ol className="list-decimal list-inside text-sm leading-loose text-[#5c554d] flex flex-col gap-4">
-              <li>
-                <span className="font-bold text-[#26221e]">
-                  申込みフォームから申し込む
-                </span>
-                <br />
-                本人確認書類のご提出が必要です（スピードコースは申込み時に、仮査定コースは発送手続き時にご提出いただきます）。
-              </li>
-              <li>
-                <span className="font-bold text-[#26221e]">
-                  商品を段ボールに詰めて送る
-                </span>
-                <br />
-                着払いで送れます。段ボールをご自身で用意した場合は+
-                {boxBonus.amount}（ディスクのみ・レンタル品等を除く{boxBonusMinCount}点以上）。初めての方も2回目以降の方も対象で、初回特典と併用できます（例：初めて12本＋段ボール用意 → +
-                {exampleBonusTotal.toLocaleString("ja-JP")}円）。
-              </li>
-              <li>
-                <span className="font-bold text-[#26221e]">
-                  査定結果をメールでお知らせ
-                </span>
-                <br />
-                商品到着後、現物を確認のうえ査定結果をメールでご連絡いたします。
-              </li>
-              <li>
-                <span className="font-bold text-[#26221e]">お支払い</span>
-                <br />
-                銀行振込（手数料{payoutOptions.bankFee}）またはPayPay。PayPayで受け取ると+
-                {payoutOptions.paypayBonus}。銀行振込の場合、振込先口座は査定結果のメールでお伺いします。
-              </li>
-            </ol>
+            <StepList steps={steps} />
             <p className="text-sm text-[#5c554d]">
               先に金額を知りたい方は仮査定コースもあります（詳しくは
               <Link
@@ -176,12 +204,9 @@ export default function DvdTakuhaiKaitoriFlowPage() {
               </Link>
               へ）。
             </p>
-          </div>
+          </ArticleSection>
 
-          <div className="flex flex-col gap-4">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              初めての方の特典
-            </h2>
+          <ArticleSection id="bonus" title="初めての方の特典">
             <div className="bg-white rounded-2xl overflow-hidden border border-[#ece6dc]">
               <table className="w-full border-collapse text-sm">
                 <caption className="sr-only">
@@ -228,16 +253,26 @@ export default function DvdTakuhaiKaitoriFlowPage() {
                 </tbody>
               </table>
             </div>
-            <p className="text-sm leading-loose text-[#5c554d]">
+            <p className="text-base leading-[1.9] text-[#5c554d]">
               初回・{minimumGuarantee.minCount}
-              本以上なら、特典込みで最低{minimumGuarantee.amount}を保証します（条件あり）。
+              本以上なら、特典込みで最低
+              <strong className="font-bold text-[#b3242b]">
+                {minimumGuarantee.amount}
+              </strong>
+              を保証します（条件あり）。
             </p>
-            <ul className="list-disc list-inside text-sm leading-loose text-[#5c554d] flex flex-col gap-1">
+            <ul className="list-disc list-inside text-base leading-[1.9] text-[#5c554d] flex flex-col gap-1">
               <li>お一人様1回です</li>
               <li>本査定で買取できない商品は本数に含みません</li>
               <li>まとめ買いボーナスとは併用できません（高いほうを適用）</li>
               <li>セット商品は1点として数えます</li>
-              <li>段ボール持参+{boxBonus.amount}とは併用できます</li>
+              <li>
+                段ボール持参+
+                <strong className="font-bold text-[#b3242b]">
+                  {boxBonus.amount}
+                </strong>
+                とは併用できます
+              </li>
               <li>終了日は2027年2月28日までです。予告なく変更・終了する場合があります</li>
             </ul>
             <p className="text-sm text-[#5c554d]">
@@ -250,13 +285,10 @@ export default function DvdTakuhaiKaitoriFlowPage() {
               </Link>
               をご覧ください。
             </p>
-          </div>
+          </ArticleSection>
 
-          <div className="flex flex-col gap-4">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              査定の前に知っておきたいこと
-            </h2>
-            <ul className="list-disc list-inside text-sm leading-loose text-[#5c554d] flex flex-col gap-1.5">
+          <ArticleSection id="before-appraisal" title="査定の前に知っておきたいこと">
+            <ul className="list-disc list-inside text-base leading-[1.9] text-[#5c554d] flex flex-col gap-1.5">
               <li>同じ商品の2本目以降は買取金額が半額になります</li>
               <li>限定版は通常版と同じ扱いです</li>
             </ul>
@@ -270,7 +302,7 @@ export default function DvdTakuhaiKaitoriFlowPage() {
               </Link>
               へ。
             </p>
-          </div>
+          </ArticleSection>
 
           <div className="flex justify-center">
             <TrackedLink
@@ -281,6 +313,8 @@ export default function DvdTakuhaiKaitoriFlowPage() {
               買取のお申込み
             </TrackedLink>
           </div>
+
+          <RelatedColumns currentSlug={SLUG} />
 
           <div className="text-center">
             <Link

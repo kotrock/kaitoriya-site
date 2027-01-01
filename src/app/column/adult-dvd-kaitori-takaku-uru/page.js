@@ -1,5 +1,12 @@
 import Link from "next/link";
-import PageHero from "@/components/PageHero";
+import ColumnHero from "@/components/column/ColumnHero";
+import ArticleBreadcrumb from "@/components/column/ArticleBreadcrumb";
+import TableOfContents from "@/components/column/TableOfContents";
+import ArticleSection from "@/components/column/ArticleSection";
+import NoteBox from "@/components/column/NoteBox";
+import StepList from "@/components/column/StepList";
+import FaqAccordion from "@/components/column/FaqAccordion";
+import RelatedColumns from "@/components/column/RelatedColumns";
 import TrackedLink from "@/components/TrackedLink";
 import { CheckCircleIcon } from "@/components/Icons";
 import {
@@ -12,8 +19,10 @@ import {
   ogImage,
 } from "@/data/site";
 import { isCampaignActive, getBoxBonusMinCount } from "@/lib/campaign";
+import { estimateReadMinutes } from "@/lib/readingTime";
 
-const PAGE_PATH = "/column/adult-dvd-kaitori-takaku-uru";
+const SLUG = "adult-dvd-kaitori-takaku-uru";
+const PAGE_PATH = `/column/${SLUG}`;
 const PAGE_URL = `${siteUrl}${PAGE_PATH}`;
 const PUBLISHED_DATE = "2026-10-06";
 
@@ -43,6 +52,17 @@ export const metadata = {
     images: [{ ...ogImage, alt: title }],
   },
 };
+
+const tocSections = [
+  { id: "conclusion", label: "結論：迷ったら宅配買取専門店" },
+  { id: "comparison", label: "売る場所4つを比較" },
+  { id: "details", label: "場所ごとのメリット・注意点" },
+  { id: "checklist", label: "宅配買取専門店の選び方" },
+  { id: "kaitoriya", label: "高買屋でできること" },
+  { id: "tips", label: "高く売る3つのコツ" },
+  { id: "flow", label: "宅配買取の流れ" },
+  { id: "faq", label: "よくある質問" },
+];
 
 const comparisonRows = [
   {
@@ -82,6 +102,21 @@ const checklist = [
   "買取対象とキャンペーンの条件が分かりやすい",
   "相談できる窓口がある",
   "品番ごとの査定に対応している",
+];
+
+const tipsSteps = [
+  {
+    title: "品番が読める状態で出す",
+    body: "背表紙やパッケージの品番が分かると、査定が速く正確になります。",
+  },
+  {
+    title: "まとめて1回で送る",
+    body: "点数が増えるほど有利になる仕組み（初回キャンペーン、まとめ買いボーナス）があります。",
+  },
+  {
+    title: "付属品・状態をそろえる",
+    body: "ケース・帯・特典があると評価されます。汚れは柔らかい布で軽く拭いてください（強くこすって傷をつけないように）。",
+  },
 ];
 
 const articleFaqs = [
@@ -172,6 +207,34 @@ function ApplyCta({ cta_location }) {
 export default function AdultDvdKaitoriTakakuUruPage() {
   const campaignActive = isCampaignActive();
 
+  const flowSteps = [
+    {
+      title: "申込み",
+      body: "フォームから、仮査定またはスピードコースを選ぶ（スピードコースは5点以上）",
+    },
+    {
+      title: "発送・査定",
+      body: "梱包して送る（送料無料）。本人確認書類のご提出が必要です（スピードコースは申込み時に、仮査定コースは発送手続き時にご提出いただきます）。",
+    },
+    {
+      title: "振込",
+      body: (
+        <>
+          金額に同意すれば入金（振込手数料{payoutOptions.bankFee}）
+        </>
+      ),
+    },
+  ];
+
+  const readMinutes = estimateReadMinutes([
+    "結論から言うと、まとめて売るなら「アダルト専門の宅配買取」がおすすめです。フリマやオークションは手間や出品ルールのハードルがあり、リサイクル店は店舗ごとに取扱いが違うためです。",
+    ...comparisonRows.flatMap((r) => [r.place, r.effort, r.suited, r.caution]),
+    ...checklist,
+    ...tipsSteps.flatMap((s) => [s.title, s.body]),
+    "申込みフォームから、仮査定またはスピードコースを選ぶ梱包して送る金額に同意すれば入金",
+    ...articleFaqs.flatMap((f) => [f.q, f.a]),
+  ]);
+
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -250,38 +313,22 @@ export default function AdultDvdKaitoriTakakuUruPage() {
           __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <PageHero eyebrow="COLUMN" title={h1Title} />
+      <ColumnHero title={h1Title} readMinutes={readMinutes} />
       <section className="w-full px-6 md:px-8 py-8 md:py-14">
         <article className="max-w-[700px] mx-auto flex flex-col gap-10">
           {/* 冒頭クラスタ（パンくず〜最初のCTA）はarticle全体のgap-10より詰めて、
               スマホのファーストビュー内にCTAが収まるようにする。 */}
           <div className="flex flex-col gap-4 sm:gap-5">
-            <nav
-              aria-label="パンくずリスト"
-              className="-mt-4 flex flex-wrap items-center gap-1.5 text-xs text-[#726b5e]"
-            >
-              <Link href="/" className="hover:text-[#b3242b] hover:underline">
-                ホーム
-              </Link>
-              <span>›</span>
-              <Link
-                href="/column"
-                className="hover:text-[#b3242b] hover:underline"
-              >
-                コラム
-              </Link>
-              <span>›</span>
-              <span>アダルトDVDはどこで売るのが正解？</span>
-            </nav>
+            <ArticleBreadcrumb current="アダルトDVDはどこで売るのが正解？" />
 
             <div className="flex flex-col gap-2">
-              <p className="text-sm leading-loose text-[#5c554d]">
+              <p className="text-base leading-[1.9] text-[#5c554d]">
                 <strong className="text-[#26221e]">
                   結論から言うと、まとめて売るなら「アダルト専門の宅配買取」がおすすめです。
                 </strong>
                 フリマやオークションは手間や出品ルールのハードルがあり、リサイクル店は店舗ごとに取扱いが違うためです。
               </p>
-              <p className="text-sm leading-loose text-[#5c554d]">
+              <p className="text-base leading-[1.9] text-[#5c554d]">
                 この記事では、パラダイスBOX公式の買取サービス「{company.name}
                 」が、売る場所4つの違いと、失敗しない選び方を解説します。
               </p>
@@ -292,92 +339,24 @@ export default function AdultDvdKaitoriTakakuUruPage() {
             <ApplyCta cta_location="article_top" />
           </div>
 
-          <nav
-            aria-label="目次"
-            className="bg-[#f7f3ee] rounded-2xl p-6 flex flex-col gap-2.5"
-          >
-            <h2 className="text-sm font-bold text-[#26221e]">目次</h2>
-            <ol className="list-decimal list-inside text-sm text-[#5c554d] flex flex-col gap-1.5">
-              <li>
-                <a
-                  href="#conclusion"
-                  className="hover:text-[#b3242b] hover:underline"
-                >
-                  結論：迷ったら宅配買取専門店
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#comparison"
-                  className="hover:text-[#b3242b] hover:underline"
-                >
-                  売る場所4つを比較
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#details"
-                  className="hover:text-[#b3242b] hover:underline"
-                >
-                  場所ごとのメリット・注意点
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#checklist"
-                  className="hover:text-[#b3242b] hover:underline"
-                >
-                  宅配買取専門店の選び方
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#kaitoriya"
-                  className="hover:text-[#b3242b] hover:underline"
-                >
-                  高買屋でできること
-                </a>
-              </li>
-              <li>
-                <a href="#tips" className="hover:text-[#b3242b] hover:underline">
-                  高く売る3つのコツ
-                </a>
-              </li>
-              <li>
-                <a href="#flow" className="hover:text-[#b3242b] hover:underline">
-                  宅配買取の流れ
-                </a>
-              </li>
-              <li>
-                <a href="#faq" className="hover:text-[#b3242b] hover:underline">
-                  よくある質問
-                </a>
-              </li>
-            </ol>
-          </nav>
+          <TableOfContents sections={tocSections} />
 
-          <section id="conclusion" className="flex flex-col gap-3">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              1. 結論：迷ったら宅配買取専門店
-            </h2>
-            <p className="text-sm leading-loose text-[#5c554d]">
+          <ArticleSection id="conclusion" title="1. 結論：迷ったら宅配買取専門店" gap="gap-3">
+            <p className="text-base leading-[1.9] text-[#5c554d]">
               こんな方は宅配買取専門店が向いています。
             </p>
-            <ul className="list-disc list-inside text-sm leading-loose text-[#5c554d] flex flex-col gap-1">
+            <ul className="list-disc list-inside text-base leading-[1.9] text-[#5c554d] flex flex-col gap-1">
               <li>5本以上まとめて処分したい</li>
               <li>自宅から出ずに、人に会わず売りたい</li>
               <li>出品や発送のやり取りをしたくない</li>
               <li>品番ごとにきちんと査定してほしい</li>
             </ul>
-            <p className="text-sm leading-loose text-[#5c554d]">
+            <p className="text-base leading-[1.9] text-[#5c554d]">
               逆に、1〜2本だけで手間をかけてもよい方は、フリマ・オークションも選択肢です（ただし後述のルールに注意）。
             </p>
-          </section>
+          </ArticleSection>
 
-          <section id="comparison" className="flex flex-col gap-4">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              2. 売る場所4つを比較
-            </h2>
+          <ArticleSection id="comparison" title="2. 売る場所4つを比較">
             <div className="overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0">
               <table className="min-w-[760px] w-full text-sm border-collapse bg-white rounded-2xl overflow-hidden border border-[#ece6dc]">
                 <caption className="sr-only">
@@ -428,18 +407,14 @@ export default function AdultDvdKaitoriTakakuUruPage() {
             <p className="text-xs text-[#726b5e] leading-relaxed">
               各サービスの規約・取扱いは変更されることがあります。最新の内容は各公式ページでご確認ください。
             </p>
-          </section>
+          </ArticleSection>
 
-          <section id="details" className="flex flex-col gap-7">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              3. 場所ごとのメリット・注意点
-            </h2>
-
+          <ArticleSection id="details" title="3. 場所ごとのメリット・注意点" gap="gap-7">
             <div className="flex flex-col gap-2">
               <h3 className="text-base font-bold text-[#26221e]">
                 フリマアプリ（メルカリ等）
               </h3>
-              <p className="text-sm leading-loose text-[#5c554d]">
+              <p className="text-base leading-[1.9] text-[#5c554d]">
                 個人間の取引で、自分で値段を決められるのが魅力です。ただし、アダルトDVD・BDの出品を規約で禁止しているサービスがあります（メルカリは18歳未満も利用できるため禁止とされています）。出品して削除されたり、アカウント停止になったりする場合があるため、事前に最新の規約を確認してください。
               </p>
             </div>
@@ -448,7 +423,7 @@ export default function AdultDvdKaitoriTakakuUruPage() {
               <h3 className="text-base font-bold text-[#26221e]">
                 ネットオークション（ヤフオク等）
               </h3>
-              <p className="text-sm leading-loose text-[#5c554d]">
+              <p className="text-base leading-[1.9] text-[#5c554d]">
                 入札で価格が上がる可能性があります。一方で、アダルト映像商品には出品ルールがあります。日本の倫理団体の認証マークがない商品は出品できない、パッケージの表裏の鮮明な画像が必要、といった条件です。そのうえで、出品・梱包・発送・購入者対応を自分で行う必要があります。
               </p>
             </div>
@@ -457,7 +432,7 @@ export default function AdultDvdKaitoriTakakuUruPage() {
               <h3 className="text-base font-bold text-[#26221e]">
                 総合リサイクル店
               </h3>
-              <p className="text-sm leading-loose text-[#5c554d]">
+              <p className="text-base leading-[1.9] text-[#5c554d]">
                 持ち込めば現金化が早いのが利点です。ただし、アダルトDVDを扱っているかどうかは店舗により異なります。対面で出すことに抵抗がある方も多く、品番まで細かく見てもらえず、価格が一律になることもあります。事前に電話などで取扱いを確認すると安心です。
               </p>
             </div>
@@ -466,16 +441,13 @@ export default function AdultDvdKaitoriTakakuUruPage() {
               <h3 className="text-base font-bold text-[#26221e]">
                 アダルト専門の宅配買取
               </h3>
-              <p className="text-sm leading-loose text-[#5c554d]">
+              <p className="text-base leading-[1.9] text-[#5c554d]">
                 自宅から申し込み、箱に詰めて送るだけです。専門店は品番で査定するため、市販の正規ディスクがまとまっている場合に適しています。人に会わずに済み、発送もまとめて1回で済みます。
               </p>
             </div>
-          </section>
+          </ArticleSection>
 
-          <section id="checklist" className="flex flex-col gap-4">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              4. 宅配買取専門店の選び方
-            </h2>
+          <ArticleSection id="checklist" title="4. 宅配買取専門店の選び方">
             <ul className="flex flex-col gap-2.5">
               {checklist.map((item) => (
                 <li
@@ -487,21 +459,20 @@ export default function AdultDvdKaitoriTakakuUruPage() {
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-[#726b5e] leading-relaxed">
-              ※手数料は、買取額から引かれると手取りが減ります。比較するときは必ず「手取り額」で見てください。
-            </p>
-          </section>
+            <NoteBox tone="caution">
+              <p>
+                ※手数料は、買取額から引かれると手取りが減ります。比較するときは必ず「手取り額」で見てください。
+              </p>
+            </NoteBox>
+          </ArticleSection>
 
-          <section id="kaitoriya" className="flex flex-col gap-4">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              5. 高買屋でできること
-            </h2>
-            <p className="text-sm leading-loose text-[#5c554d]">
+          <ArticleSection id="kaitoriya" title="5. 高買屋でできること">
+            <p className="text-base leading-[1.9] text-[#5c554d]">
               {company.name}
               は、仙台でTENGA
               SHOPなどを運営するパラダイスBOXの公式サービスです。
             </p>
-            <ul className="list-disc list-inside text-sm leading-loose text-[#5c554d] flex flex-col gap-1.5">
+            <ul className="list-disc list-inside text-base leading-[1.9] text-[#5c554d] flex flex-col gap-1.5">
               <li>
                 査定無料・送料無料・振込手数料{payoutOptions.bankFee}
               </li>
@@ -527,7 +498,7 @@ export default function AdultDvdKaitoriTakakuUruPage() {
                 {company.antiqueLicense}）
               </li>
             </ul>
-            <p className="text-sm leading-loose text-[#5c554d]">
+            <p className="text-base leading-[1.9] text-[#5c554d]">
               買取条件や保証価格の詳細は、
               <TrackedLink
                 href="/"
@@ -539,117 +510,34 @@ export default function AdultDvdKaitoriTakakuUruPage() {
               でご確認いただけます。
             </p>
             <ApplyCta cta_location="article_mid" />
-          </section>
+          </ArticleSection>
 
-          <section id="tips" className="flex flex-col gap-5">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              6. 高く売る3つのコツ
-            </h2>
-            <ol className="flex flex-col gap-3">
-              <li className="flex gap-3 text-sm leading-loose text-[#5c554d]">
-                <span className="shrink-0 w-6 h-6 rounded-full bg-[#b3242b] text-white text-xs font-bold flex items-center justify-center">
-                  1
-                </span>
-                <span>
-                  <strong className="text-[#26221e]">
-                    品番が読める状態で出す：
-                  </strong>
-                  背表紙やパッケージの品番が分かると、査定が速く正確になります。
-                </span>
-              </li>
-              <li className="flex gap-3 text-sm leading-loose text-[#5c554d]">
-                <span className="shrink-0 w-6 h-6 rounded-full bg-[#b3242b] text-white text-xs font-bold flex items-center justify-center">
-                  2
-                </span>
-                <span>
-                  <strong className="text-[#26221e]">
-                    まとめて1回で送る：
-                  </strong>
-                  点数が増えるほど有利になる仕組み（初回キャンペーン、まとめ買いボーナス）があります。
-                </span>
-              </li>
-              <li className="flex gap-3 text-sm leading-loose text-[#5c554d]">
-                <span className="shrink-0 w-6 h-6 rounded-full bg-[#b3242b] text-white text-xs font-bold flex items-center justify-center">
-                  3
-                </span>
-                <span>
-                  <strong className="text-[#26221e]">
-                    付属品・状態をそろえる：
-                  </strong>
-                  ケース・帯・特典があると評価されます。汚れは柔らかい布で軽く拭いてください（強くこすって傷をつけないように）。
-                </span>
-              </li>
-            </ol>
-          </section>
+          <ArticleSection id="tips" title="6. 高く売る3つのコツ">
+            <StepList steps={tipsSteps} />
+          </ArticleSection>
 
-          <section id="flow" className="flex flex-col gap-4">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              7. 宅配買取の流れ（3ステップ）
-            </h2>
-            <ol className="flex flex-col gap-3">
-              <li className="flex gap-3 text-sm leading-loose text-[#5c554d]">
-                <span className="shrink-0 w-6 h-6 rounded-full bg-[#b3242b] text-white text-xs font-bold flex items-center justify-center">
-                  1
-                </span>
-                <span>
-                  <strong className="text-[#26221e]">申込み：</strong>
-                  フォームから、仮査定またはスピードコースを選ぶ（スピードコースは5点以上）
-                </span>
-              </li>
-              <li className="flex gap-3 text-sm leading-loose text-[#5c554d]">
-                <span className="shrink-0 w-6 h-6 rounded-full bg-[#b3242b] text-white text-xs font-bold flex items-center justify-center">
-                  2
-                </span>
-                <span>
-                  <strong className="text-[#26221e]">発送・査定：</strong>
-                  梱包して送る（送料無料）。本人確認書類のご提出が必要です（スピードコースは申込み時に、仮査定コースは発送手続き時にご提出いただきます）。
-                </span>
-              </li>
-              <li className="flex gap-3 text-sm leading-loose text-[#5c554d]">
-                <span className="shrink-0 w-6 h-6 rounded-full bg-[#b3242b] text-white text-xs font-bold flex items-center justify-center">
-                  3
-                </span>
-                <span>
-                  <strong className="text-[#26221e]">振込：</strong>
-                  金額に同意すれば入金（振込手数料{payoutOptions.bankFee}）
-                </span>
-              </li>
-            </ol>
-            <p className="text-xs text-[#726b5e] leading-relaxed">
-              補足：運営会社と古物商許可番号は
-              <Link
-                href="/tokuhou"
-                className="text-[#b3242b] hover:underline"
-              >
-                特定商取引法に基づく表記
-              </Link>
-              ページでご確認いただけます（{company.legalName}・
-              {company.antiqueLicense}）。
-            </p>
-          </section>
+          <ArticleSection id="flow" title="7. 宅配買取の流れ（3ステップ）">
+            <StepList steps={flowSteps} />
+            <NoteBox tone="point">
+              <p>
+                補足：運営会社と古物商許可番号は
+                <Link
+                  href="/tokuhou"
+                  className="text-[#b3242b] hover:underline"
+                >
+                  特定商取引法に基づく表記
+                </Link>
+                ページでご確認いただけます（{company.legalName}・
+                {company.antiqueLicense}）。
+              </p>
+            </NoteBox>
+          </ArticleSection>
 
           <CampaignNotice active={campaignActive} />
 
-          <section id="faq" className="flex flex-col gap-3.5">
-            <h2 className="text-lg font-bold text-[#26221e]">
-              8. よくある質問
-            </h2>
-            {articleFaqs.map((faq) => (
-              <div
-                key={faq.q}
-                className="border border-[#ece6dc] rounded-xl py-5 px-6 flex flex-col gap-2 bg-white"
-              >
-                <div className="flex gap-2.5 text-sm font-bold text-[#26221e]">
-                  <span className="text-[#b3242b]">Q</span>
-                  {faq.q}
-                </div>
-                <div className="flex gap-2.5 text-[13px] leading-loose text-[#5c554d]">
-                  <span className="text-[#726b5e] font-bold">A</span>
-                  {faq.a}
-                </div>
-              </div>
-            ))}
-          </section>
+          <ArticleSection id="faq" title="8. よくある質問" gap="gap-3.5">
+            <FaqAccordion faqs={articleFaqs} />
+          </ArticleSection>
 
           <ApplyCta cta_location="article_end" />
 
@@ -664,6 +552,8 @@ export default function AdultDvdKaitoriTakakuUruPage() {
             </TrackedLink>
             をご確認ください。
           </p>
+
+          <RelatedColumns currentSlug={SLUG} />
 
           <div className="bg-white border border-[#ece6dc] rounded-2xl p-6 flex flex-col gap-3">
             <h2 className="text-base font-bold text-[#26221e]">関連ページ</h2>
