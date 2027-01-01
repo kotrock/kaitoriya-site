@@ -1,4 +1,5 @@
 import PageHero from "@/components/PageHero";
+import LegalInfoTable from "@/components/LegalInfoTable";
 import {
   company,
   payoutOptions,
@@ -112,59 +113,12 @@ const rows = [
   ],
 ];
 
-function RowValue({ value }) {
-  if (typeof value === "string") {
-    return <div className="py-4 px-5 text-[#4a453d]">{value}</div>;
-  }
-
-  const isFlatList = value.every((item) => typeof item === "string");
-
-  if (isFlatList) {
-    return (
-      <ul className="py-4 px-5 text-[#4a453d] flex flex-col gap-1.5 list-disc list-inside">
-        {value.map((item, i) => (
-          <li key={i}>{item}</li>
-        ))}
-      </ul>
-    );
-  }
-
-  return (
-    <div className="py-4 px-5 text-[#4a453d] flex flex-col gap-3">
-      {value.map((group, i) => (
-        <div key={i} className="flex flex-col gap-1.5">
-          {group.heading && (
-            <p className="font-bold text-[#26221e]">{group.heading}</p>
-          )}
-          <ul className="flex flex-col gap-1.5 list-disc list-inside">
-            {group.items.map((item, j) => (
-              <li key={j}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function TokuhouPage() {
   return (
     <>
       <PageHero eyebrow="LEGAL" title="特定商取引法" />
       <section className="w-full px-6 md:px-8 py-14">
-        <div className="max-w-[700px] mx-auto bg-white border border-[#ece6dc] rounded-2xl overflow-hidden">
-          {rows.map(([label, value]) => (
-            <div
-              key={label}
-              className="grid grid-cols-1 sm:grid-cols-[140px_1fr] border-b border-[#ece6dc] last:border-b-0 text-sm"
-            >
-              <div className="bg-[#f7f3ee] py-3 px-5 font-bold text-[#26221e]">
-                {label}
-              </div>
-              <RowValue value={value} />
-            </div>
-          ))}
-        </div>
+        <LegalInfoTable rows={rows} labelPaddingY="py-3" />
         <p className="max-w-[700px] mx-auto text-xs text-[#726b5e] mt-6 text-center">
           古物営業法に基づく表記　{company.antiqueLicense}
         </p>
