@@ -250,6 +250,14 @@ export const resultsSummary = {
 // 買取コラム。記事本文は src/app/column/[slug]/page.js に実装します。
 export const columns = [
   {
+    slug: "karisatei-speed-kaitori-chigai",
+    title: "仮査定とスピード買取の違い｜DVD・ブルーレイ宅配買取の選び方",
+    excerpt:
+      "高買屋の「仮査定」と「スピード買取」の違いを表で比べます。先に金額の目安を知りたい方は仮査定、早く受け取りたい方はスピード買取。身分証を出すタイミングや入金までの流れも説明します。",
+    date: "2027-01-01",
+    lastModified: "2027-01-01",
+  },
+  {
     slug: "dvd-takuhai-kaitori-flow",
     title: "はじめてのDVD・ブルーレイ宅配買取の流れ｜5本から・初回特典あり",
     excerpt:
