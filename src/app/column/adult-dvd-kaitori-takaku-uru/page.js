@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ColumnHero from "@/components/column/ColumnHero";
+import ArticleCard from "@/components/column/ArticleCard";
 import ArticleBreadcrumb from "@/components/column/ArticleBreadcrumb";
 import TableOfContents from "@/components/column/TableOfContents";
 import ArticleSection from "@/components/column/ArticleSection";
@@ -313,9 +314,11 @@ export default function AdultDvdKaitoriTakakuUruPage() {
           __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <ColumnHero title={h1Title} readMinutes={readMinutes} />
+      <ColumnHero slug={SLUG} title={h1Title} readMinutes={readMinutes} />
       <section className="w-full px-6 md:px-8 py-8 md:py-14">
-        <article className="max-w-[700px] mx-auto flex flex-col gap-10">
+        <div className="max-w-[700px] mx-auto flex flex-col gap-8">
+        <ArticleCard>
+        <article className="flex flex-col gap-10">
           {/* 冒頭クラスタ（パンくず〜最初のCTA）はarticle全体のgap-10より詰めて、
               スマホのファーストビュー内にCTAが収まるようにする。 */}
           <div className="flex flex-col gap-4 sm:gap-5">
@@ -540,6 +543,8 @@ export default function AdultDvdKaitoriTakakuUruPage() {
           </ArticleSection>
 
           <ApplyCta cta_location="article_end" />
+        </article>
+        </ArticleCard>
 
           <p className="text-sm leading-loose text-[#5c554d] text-center">
             まとめて売るなら、
@@ -609,7 +614,7 @@ export default function AdultDvdKaitoriTakakuUruPage() {
               </li>
             </ul>
           </div>
-        </article>
+        </div>
       </section>
     </>
   );

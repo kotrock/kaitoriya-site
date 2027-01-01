@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import ColumnHero from "@/components/column/ColumnHero";
+import ArticleCard from "@/components/column/ArticleCard";
 import ArticleBreadcrumb from "@/components/column/ArticleBreadcrumb";
 import TableOfContents from "@/components/column/TableOfContents";
 import ArticleSection from "@/components/column/ArticleSection";
@@ -141,7 +142,9 @@ export default function DvdTakuhaiKaitoriFlowPage() {
         }}
       />
       <section className="w-full px-6 md:px-8 py-8 md:py-14">
-        <article className="max-w-[700px] mx-auto flex flex-col gap-10">
+        <div className="max-w-[700px] mx-auto flex flex-col gap-8">
+        <ArticleCard>
+        <article className="flex flex-col gap-10">
           <div className="flex flex-col gap-4 sm:gap-5">
             <ArticleBreadcrumb current="はじめてのDVD・ブルーレイ宅配買取の流れ" />
             <div className="flex flex-col gap-3">
@@ -158,6 +161,7 @@ export default function DvdTakuhaiKaitoriFlowPage() {
 
           <ArticleSection
             id="minimum-count"
+            number="01"
             title={`${firstTimeBonusTiers.tier1.minCount}本から申し込めます`}
           >
             <ul className="list-disc list-inside text-base leading-[1.9] text-[#5c554d] flex flex-col gap-1.5">
@@ -174,7 +178,7 @@ export default function DvdTakuhaiKaitoriFlowPage() {
             </ul>
           </ArticleSection>
 
-          <ArticleSection id="flow" title="申込みから入金までの流れ">
+          <ArticleSection id="flow" number="02" title="申込みから入金までの流れ">
             <div className="hidden md:block">
               <Image
                 src="/dvd_flow_steps_pc.png"
@@ -206,7 +210,7 @@ export default function DvdTakuhaiKaitoriFlowPage() {
             </p>
           </ArticleSection>
 
-          <ArticleSection id="bonus" title="初めての方の特典">
+          <ArticleSection id="bonus" number="03" title="初めての方の特典">
             <div className="bg-white rounded-2xl overflow-hidden border border-[#ece6dc]">
               <table className="w-full border-collapse text-sm">
                 <caption className="sr-only">
@@ -287,7 +291,7 @@ export default function DvdTakuhaiKaitoriFlowPage() {
             </p>
           </ArticleSection>
 
-          <ArticleSection id="before-appraisal" title="査定の前に知っておきたいこと">
+          <ArticleSection id="before-appraisal" number="04" title="査定の前に知っておきたいこと">
             <ul className="list-disc list-inside text-base leading-[1.9] text-[#5c554d] flex flex-col gap-1.5">
               <li>同じ商品の2本目以降は買取金額が半額になります</li>
               <li>限定版は通常版と同じ扱いです</li>
@@ -313,6 +317,8 @@ export default function DvdTakuhaiKaitoriFlowPage() {
               買取のお申込み
             </TrackedLink>
           </div>
+        </article>
+        </ArticleCard>
 
           <RelatedColumns currentSlug={SLUG} />
 
@@ -324,7 +330,7 @@ export default function DvdTakuhaiKaitoriFlowPage() {
               ← コラム一覧に戻る
             </Link>
           </div>
-        </article>
+        </div>
       </section>
     </>
   );

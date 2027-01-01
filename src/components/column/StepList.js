@@ -4,7 +4,7 @@ export default function StepList({ steps }) {
       {steps.map((step, i) => (
         <li
           key={i}
-          className="flex gap-3 bg-white border border-[#ece6dc] rounded-xl p-4"
+          className="flex gap-3 bg-[#f7f3ee] border border-[#ece6dc] rounded-xl p-4"
         >
           <span className="shrink-0 w-7 h-7 rounded-full bg-[#b3242b] text-white text-xs font-bold flex items-center justify-center">
             {i + 1}

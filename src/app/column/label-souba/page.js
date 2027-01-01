@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ColumnHero from "@/components/column/ColumnHero";
+import ArticleCard from "@/components/column/ArticleCard";
 import ArticleBreadcrumb from "@/components/column/ArticleBreadcrumb";
 import TableOfContents from "@/components/column/TableOfContents";
 import ArticleSection from "@/components/column/ArticleSection";
@@ -62,12 +63,15 @@ export default function LabelSoubaPage() {
   return (
     <>
       <ColumnHero
+        slug={SLUG}
         title={column.title}
         lead="発売時期・状態に加えて、レーベルによる傾向を知っておくと査定額の目安がつかみやすくなります。"
         readMinutes={readMinutes}
       />
       <section className="w-full px-6 md:px-8 py-8 md:py-14">
-        <article className="max-w-[700px] mx-auto flex flex-col gap-10">
+        <div className="max-w-[700px] mx-auto flex flex-col gap-8">
+        <ArticleCard>
+        <article className="flex flex-col gap-10">
           <div className="flex flex-col gap-4 sm:gap-5">
             <ArticleBreadcrumb current={column.title} />
             <p className="text-base leading-[1.9] text-[#5c554d]">
@@ -77,7 +81,7 @@ export default function LabelSoubaPage() {
 
           <TableOfContents sections={tocSections} />
 
-          <ArticleSection id="labels" title="主なレーベルの傾向" gap="gap-5">
+          <ArticleSection id="labels" number="01" title="主なレーベルの傾向" gap="gap-5">
             {labelNotes.map((l) => (
               <div key={l.name} className="flex flex-col gap-1.5">
                 <h3 className="text-base font-bold text-[#26221e]">
@@ -93,7 +97,7 @@ export default function LabelSoubaPage() {
             </p>
           </ArticleSection>
 
-          <ArticleSection id="points" title="買取価格を左右する主なポイント" gap="gap-3">
+          <ArticleSection id="points" number="02" title="買取価格を左右する主なポイント" gap="gap-3">
             <ul className="list-disc list-inside text-base leading-[1.9] text-[#5c554d] flex flex-col gap-1">
               {points.map((p) => (
                 <li key={p}>{p}</li>
@@ -122,6 +126,8 @@ export default function LabelSoubaPage() {
               買取価格表を見る
             </Link>
           </div>
+        </article>
+        </ArticleCard>
 
           <RelatedColumns currentSlug={SLUG} />
 
@@ -133,7 +139,7 @@ export default function LabelSoubaPage() {
               ← コラム一覧に戻る
             </Link>
           </div>
-        </article>
+        </div>
       </section>
     </>
   );

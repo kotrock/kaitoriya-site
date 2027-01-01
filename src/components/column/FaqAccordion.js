@@ -4,7 +4,7 @@ export default function FaqAccordion({ faqs }) {
       {faqs.map((faq) => (
         <details
           key={faq.q}
-          className="group border border-[#ece6dc] rounded-xl bg-white overflow-hidden"
+          className="group border border-[#ece6dc] rounded-xl bg-[#f7f3ee] overflow-hidden"
         >
           <summary className="cursor-pointer list-none py-4 px-6 flex items-center justify-between gap-3 text-sm font-bold text-[#26221e]">
             <span className="flex gap-2.5">

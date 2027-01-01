@@ -1,18 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-
-const FALLBACK_GRADIENTS = [
-  "from-[#b3242b] to-[#8f1c22]",
-  "from-[#26221e] to-[#3a332c]",
-  "from-[#caa06a] to-[#a9824f]",
-];
-
-function fallbackGradient(slug) {
-  const sum = [...slug].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-  return FALLBACK_GRADIENTS[sum % FALLBACK_GRADIENTS.length];
-}
+import CodeEyecatch from "@/components/column/CodeEyecatch";
+import { codeEyecatchBySlug } from "@/components/column/codeEyecatchContent";
 
 export default function ColumnCard({ column, eyecatch }) {
+  const codeEyecatch = !eyecatch ? codeEyecatchBySlug[column.slug] : null;
+
   return (
     <Link
       href={`/column/${column.slug}`}
@@ -27,16 +20,12 @@ export default function ColumnCard({ column, eyecatch }) {
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover"
           />
-        ) : (
-          <div
-            className={`w-full h-full bg-gradient-to-br ${fallbackGradient(
-              column.slug
-            )} flex items-center justify-center`}
-          >
-            <span className="text-white/90 text-sm font-bold tracking-wide px-4 text-center">
-              COLUMN
-            </span>
+        ) : codeEyecatch ? (
+          <div className="absolute inset-0">
+            <CodeEyecatch {...codeEyecatch} compact />
           </div>
+        ) : (
+          <div className="w-full h-full bg-[#f7f3ee]" />
         )}
       </div>
       <div className="flex flex-col gap-2 p-6">

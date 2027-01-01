@@ -1,6 +1,7 @@
 import Link from "next/link";
 import TrackedLink from "@/components/TrackedLink";
 import ColumnHero from "@/components/column/ColumnHero";
+import ArticleCard from "@/components/column/ArticleCard";
 import ArticleBreadcrumb from "@/components/column/ArticleBreadcrumb";
 import TableOfContents from "@/components/column/TableOfContents";
 import ArticleSection from "@/components/column/ArticleSection";
@@ -238,9 +239,11 @@ export default function KarisateiSpeedKaitoriChigaiPage() {
           __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <ColumnHero title={h1Title} readMinutes={readMinutes} />
+      <ColumnHero slug={SLUG} title={h1Title} readMinutes={readMinutes} />
       <section className="w-full px-6 md:px-8 py-8 md:py-14">
-        <article className="max-w-[700px] mx-auto flex flex-col gap-10">
+        <div className="max-w-[700px] mx-auto flex flex-col gap-8">
+        <ArticleCard>
+        <article className="flex flex-col gap-10">
           <div className="flex flex-col gap-4 sm:gap-5">
             <ArticleBreadcrumb current="仮査定とスピード買取の違い" />
 
@@ -258,7 +261,7 @@ export default function KarisateiSpeedKaitoriChigaiPage() {
 
           <TableOfContents sections={tocSections} />
 
-          <ArticleSection id="comparison" title="ひと目でわかる違い">
+          <ArticleSection id="comparison" number="01" title="ひと目でわかる違い">
             <div className="overflow-x-auto -mx-6 px-6 sm:mx-0 sm:px-0">
               <table className="min-w-[620px] w-full text-sm border-collapse bg-white rounded-2xl overflow-hidden border border-[#ece6dc]">
                 <caption className="sr-only">
@@ -302,7 +305,7 @@ export default function KarisateiSpeedKaitoriChigaiPage() {
             </div>
           </ArticleSection>
 
-          <ArticleSection id="provisional" title="仮査定がおすすめの方">
+          <ArticleSection id="provisional" number="02" title="仮査定がおすすめの方">
             <ul className="list-disc list-inside text-base leading-[1.9] text-[#5c554d] flex flex-col gap-1">
               {provisionalPoints.map((p) => (
                 <li key={p}>{p}</li>
@@ -324,7 +327,7 @@ export default function KarisateiSpeedKaitoriChigaiPage() {
             </div>
           </ArticleSection>
 
-          <ArticleSection id="speed" title="スピード買取がおすすめの方">
+          <ArticleSection id="speed" number="03" title="スピード買取がおすすめの方">
             <ul className="list-disc list-inside text-base leading-[1.9] text-[#5c554d] flex flex-col gap-1">
               {speedPoints.map((p) => (
                 <li key={p}>{p}</li>
@@ -348,7 +351,7 @@ export default function KarisateiSpeedKaitoriChigaiPage() {
             </div>
           </ArticleSection>
 
-          <ArticleSection id="common" title="どちらのコースでも同じこと">
+          <ArticleSection id="common" number="04" title="どちらのコースでも同じこと">
             <ul className="list-disc list-inside text-base leading-[1.9] text-[#5c554d] flex flex-col gap-1.5">
               <li>
                 DVD・ブルーレイ（イメージ作品を含む）は
@@ -401,7 +404,7 @@ export default function KarisateiSpeedKaitoriChigaiPage() {
             </p>
           </ArticleSection>
 
-          <ArticleSection id="faq" title="よくある質問">
+          <ArticleSection id="faq" number="05" title="よくある質問">
             <FaqAccordion faqs={articleFaqs} />
           </ArticleSection>
 
@@ -414,6 +417,8 @@ export default function KarisateiSpeedKaitoriChigaiPage() {
               買取のお申込み
             </TrackedLink>
           </div>
+        </article>
+        </ArticleCard>
 
           <RelatedColumns currentSlug={SLUG} />
 
@@ -425,7 +430,7 @@ export default function KarisateiSpeedKaitoriChigaiPage() {
               ← コラム一覧に戻る
             </Link>
           </div>
-        </article>
+        </div>
       </section>
     </>
   );
