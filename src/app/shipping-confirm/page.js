@@ -20,7 +20,7 @@ export default function ShippingConfirmPage() {
       <PageHero
         eyebrow="SHIPPING"
         title="発送確定フォーム"
-        lead="仮査定額にご納得いただいた方は、こちらから本人確認書類とお振込み先情報をご提出の上、商品をご発送ください。ご提出時点でご成約となります。"
+        lead="仮査定額にご納得いただいた方は、こちらから本人確認書類とお振込み先情報をご提出の上、商品をご発送ください。商品到着後の正式な査定額にご承諾いただいた時点でご成約となります。"
       />
       <section className="w-full px-6 md:px-8 py-14">
         <ShippingConfirmForm />
